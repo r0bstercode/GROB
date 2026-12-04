@@ -1,0 +1,1514 @@
+# Gemeinsamer Katalog aller Verbrauchsgüter (Consumable-Advisor-Plan, Stufe CA1), von Hand gepflegt.
+#
+# Hier steht WAS ein Item ist (Itemnummer, Platz, Wirkung, Dauer, Regeln). WIE VIEL jemand braucht, steht weiter in der Vorlage
+# oder in versorgung.toml. Ein Eintrag dort mit  aus_katalog = true  übernimmt jedes Feld, das er nicht selbst setzt, aus diesem
+# Katalog (gesucht nach id, sonst nach Name). Einträge ohne aus_katalog bleiben, wie sie sind.
+#
+# Pflichtfelder: name (englisch wie im Client), id (echte Itemnummer), platz.
+# Weitere Felder wie in versorgung.toml: wirkung, dauer_min, ausschluss, cooldown, nach_tod, im_raid, herkunft, gebunden, beleg, quelle.
+# Neue Felder:
+#   schule              Schadensschule der Wirkung: physisch, arkan, feuer, frost, natur, schatten, heilig, heilung
+#   wirkt_nur_in        Liste von Zonen, in denen der Zusatzeffekt gilt (Natural-Flasks); leer = überall
+#   waffe               belegt einen Waffenplatz: "Haupthand", "Nebenhand", "Fernkampf", "Waffe" (eine Nahkampfwaffe nach Wahl);
+#                       zwei Items auf derselben Waffe gehen nicht gleichzeitig
+#   nur_klasse          Liste der Klassen (WARRIOR, ROGUE ...), die das Item nutzen können; leer = alle
+#   selbst_gemacht_von  Liste der Klassen, die das Item selbst herstellen; für diese nie als Kauf empfehlen
+#   stufe               Mindeststufe laut Itemdaten
+#
+# Belege (Stand 01.12.2026): Itemnummern und Mindeststufen aus unseren Itemdaten (Tabellen item, oeff_item, rezept_alle) = nachgelesen.
+# Wirkungen und Dauern sind fast überall noch Vermutung (ChatGPT-Recherche (ungeprüft), Classic-Werte); jedes Item steht deshalb auf
+# beleg = "vermutet", außer es ist anders vermerkt. Prüfung: doku/Consumable-Advisor-Pruefung-2026-12-01.md.
+#
+# Forever hat alte Itemnummern umbenannt: 9206 heißt Elixir of Greater Strength (Classic: Elixir of Giants), 13445 heißt
+# Elixir of Greater Defense (Classic: Superior Defense), 21546 heißt Elixir of Holy Power (Classic: Greater Firepower).
+# Deshalb immer nach id suchen, nie nach einem Namen aus einem Classic-Guide.
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Flasks: eine gleichzeitig, bleiben beim Tod (übereinstimmend in den Quellen, im Spiel noch nicht gesehen)
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Flask of the Titans"
+id = 13510
+stufe = 50
+platz = "Flask"
+wirkung = {hp = 1200}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)/Method"
+
+[[item]]
+name = "Flask of Supreme Power"
+id = 13512
+stufe = 50
+platz = "Flask"
+wirkung = {zaubermacht = 150}
+schule = "arkan"
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)/Method"
+
+[[item]]
+name = "Flask of Distilled Wisdom"
+id = 13511
+stufe = 50
+platz = "Flask"
+wirkung = {mana = 2000}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)/Method"
+
+[[item]]
+name = "Flask of Chromatic Resistance"
+id = 13513
+stufe = 50
+platz = "Flask"
+wirkung = {alle_widerstaende = 25}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Flask of Petrification"
+id = 13506
+stufe = 50
+platz = "Spezial"
+wirkung = {text = "kurz unverwundbar, aber handlungsunfähig"}
+ausschluss = "flask"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Flask of Natural Accuracy"
+id = 274273
+stufe = 55
+platz = "Flask"
+wirkung = {ausdauer = 30, text = "+2 % Trefferchance in den Zonen"}
+wirkt_nur_in = ["Mount Hyjal", "Hyjal Summit", "Barrow Deeps"]
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "herstellen"
+quelle = "Itemdaten, Alchemie 300; Zonenregel nachgelesen (Wowhead Forever, Method); Werte uneinig: 30/2 % oder 60/5 %"
+
+[[item]]
+name = "Flask of Natural Aggression"
+id = 274274
+stufe = 55
+platz = "Flask"
+wirkung = {ausdauer = 30, text = "+2 % Krit in den Zonen"}
+wirkt_nur_in = ["Mount Hyjal", "Hyjal Summit", "Barrow Deeps"]
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "herstellen"
+quelle = "Itemdaten, Alchemie 300; Zonenregel nachgelesen; Werte uneinig: 30/2 % oder 60/5 %"
+
+[[item]]
+name = "Flask of Natural Precision"
+id = 274275
+stufe = 55
+platz = "Flask"
+wirkung = {ausdauer = 30, text = "Gegner weichen 2 % seltener aus / parieren seltener, in den Zonen"}
+wirkt_nur_in = ["Mount Hyjal", "Hyjal Summit", "Barrow Deeps"]
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "herstellen"
+quelle = "Itemdaten, Alchemie 300; Zonenregel nachgelesen (Wowhead Forever, Method, RaidDex); Werte uneinig: 30/2 % oder 60/5 %"
+
+[[item]]
+name = "Flask of Natural Swiftness"
+id = 274276
+stufe = 55
+platz = "Flask"
+wirkung = {ausdauer = 30, text = "+2 % Tempo in den Zonen"}
+wirkt_nur_in = ["Mount Hyjal", "Hyjal Summit", "Barrow Deeps"]
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "herstellen"
+quelle = "Itemdaten, Alchemie 300; Zonenregel nachgelesen; Werte uneinig: 30/2 % oder 60/5 %"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Elixiere, physisch
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Elixir of the Grizzly"
+id = 250351
+stufe = 55
+platz = "Stärke"
+wirkung = {text = "Stärke und Krit"}
+schule = "physisch"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of the Mongoose"
+id = 13452
+stufe = 46
+platz = "Beweglichkeit"
+wirkung = {beweglichkeit = 25, krit_prozent = 2}
+schule = "physisch"
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; Werte aus Classic"
+
+[[item]]
+name = "Elixir of Ferocity"
+id = 250350
+stufe = 55
+platz = "Stärke"
+wirkung = {text = "kombinierte körperliche Werte"}
+schule = "physisch"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Cunning"
+id = 250328
+stufe = 55
+platz = "Beweglichkeit"
+wirkung = {text = "kombinierte Werte (Jäger-Kandidat)"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Greater Strength"
+id = 9206
+stufe = 48
+platz = "Stärke"
+wirkung = {text = "Stärke"}
+schule = "physisch"
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten: in Classic hieß 9206 Elixir of Giants (+25 Stärke); Forever-Wert ungeprüft"
+
+[[item]]
+name = "Elixir of Greater Agility"
+id = 9187
+stufe = 38
+platz = "Beweglichkeit"
+wirkung = {beweglichkeit = 25}
+schule = "physisch"
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Elixir of Brute Force"
+id = 13453
+stufe = 45
+platz = "Stärke"
+wirkung = {staerke = 18, ausdauer = 18}
+schule = "physisch"
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; Werte aus Classic"
+
+[[item]]
+name = "Winterfall Firewater"
+id = 12820
+stufe = 45
+platz = "Alkohol"
+wirkung = {angriffskraft = 35}
+schule = "physisch"
+dauer_min = 20
+herkunft = "farmen"
+quelle = "Itemdaten; Werte aus Classic"
+
+[[item]]
+name = "Distilled Firewater"
+id = 246948
+stufe = 45
+platz = "Alkohol"
+wirkung = {text = "Angriffskraft"}
+schule = "physisch"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+# Jujus: nur farmbar (Quest/Belohnung in Winterspring), gebunden, nie im AH. Nur Juju Power ist in unseren Daten gesehen.
+# Die übrigen Itemnummern sind die aus Classic und noch nicht gegen Forever geprüft.
+
+[[item]]
+name = "Juju Power"
+id = 12451
+platz = "Stärke"
+wirkung = {staerke = 30}
+schule = "physisch"
+dauer_min = 30
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer aus Robs Taschen; Wert aus Classic"
+
+[[item]]
+name = "Juju Might"
+id = 12460
+platz = "Angriffskraft"
+wirkung = {angriffskraft = 40}
+schule = "physisch"
+dauer_min = 10
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer und Wert aus Classic, in Forever ungeprüft"
+
+[[item]]
+name = "Juju Flurry"
+id = 12450
+platz = "Spezial"
+wirkung = {text = "Angriffstempo +3 % für 20 s"}
+schule = "physisch"
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer und Wert aus Classic, in Forever ungeprüft"
+
+[[item]]
+name = "Juju Escape"
+id = 12459
+platz = "Spezial"
+wirkung = {text = "Ausweichen +5 % für 10 s"}
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer und Wert aus Classic, in Forever ungeprüft"
+
+[[item]]
+name = "Juju Ember"
+id = 12455
+platz = "Schutztrank"
+wirkung = {text = "Feuerwiderstand +15"}
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer und Wert aus Classic, in Forever ungeprüft"
+
+[[item]]
+name = "Juju Chill"
+id = 12457
+platz = "Schutztrank"
+wirkung = {text = "Frostwiderstand +15"}
+herkunft = "farmen"
+gebunden = true
+quelle = "Itemnummer und Wert aus Classic, in Forever ungeprüft"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Elixiere, magisch
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Greater Arcane Elixir"
+id = 13454
+stufe = 47
+platz = "Zaubermacht"
+wirkung = {zaubermacht = 35}
+schule = "arkan"
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Elixir of Frost Power"
+id = 17708
+stufe = 28
+platz = "Schulbuff"
+wirkung = {text = "Frostzauberschaden"}
+schule = "frost"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Shadow Power"
+id = 9264
+stufe = 40
+platz = "Schulbuff"
+wirkung = {text = "Schattenzauberschaden"}
+schule = "schatten"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Nature Power"
+id = 250343
+stufe = 55
+platz = "Schulbuff"
+wirkung = {text = "Naturzauberschaden"}
+schule = "natur"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Holy Power"
+id = 21546
+stufe = 40
+platz = "Schulbuff"
+wirkung = {text = "Heiligzauberschaden"}
+schule = "heilig"
+herkunft = "ah"
+quelle = "Itemdaten: 21546 war in Classic Elixir of Greater Firepower; ein Feuer-Elixier dieser Stufe gibt es in Forever vermutlich nicht"
+
+[[item]]
+name = "Elixir of the Owl"
+id = 250337
+stufe = 55
+platz = "Intelligenz"
+wirkung = {text = "Intelligenz und Zauberkrit"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Sages"
+id = 250338
+stufe = 55
+platz = "Willenskraft"
+wirkung = {text = "Willenskraft und Krit"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); nicht verwechseln mit Elixir of the Sages (13447)"
+
+[[item]]
+name = "Elixir of the Sages"
+id = 13447
+stufe = 38
+platz = "Intelligenz"
+wirkung = {text = "Intelligenz und Willenskraft"}
+herkunft = "ah"
+quelle = "Itemdaten; nicht verwechseln mit Elixir of Sages (250338)"
+
+[[item]]
+name = "Elixir of the Whale"
+id = 250348
+stufe = 55
+platz = "Willenskraft"
+wirkung = {text = "Willenskraft/Krit laut ChatGPT-Recherche (ungeprüft), bitte prüfen"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung unklar"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Elixiere, Verteidigung und Regeneration
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Elixir of the Phalanx"
+id = 250329
+stufe = 55
+platz = "Rüstung/HP"
+wirkung = {text = "Verteidigung/Rüstung"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Elixir of Greater Defense"
+id = 13445
+platz = "Rüstung/HP"
+wirkung = {text = "Rüstung"}
+herkunft = "ah"
+quelle = "Itemdaten: 13445 war in Classic Elixir of Superior Defense; Stufe nicht in den Daten"
+
+[[item]]
+name = "Elixir of Fortitude"
+id = 250334
+stufe = 45
+platz = "Rüstung/HP"
+wirkung = {text = "zusätzliche Gesundheit"}
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Major Troll's Blood Elixir"
+id = 20004
+stufe = 53
+platz = "Regeneration"
+wirkung = {hp5 = 20}
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; die ChatGPT-Recherche (ungeprüft) nannte es fälschlich Potion; Wert aus Classic"
+
+[[item]]
+name = "Mageblood Elixir"
+id = 20007
+stufe = 40
+platz = "Regeneration"
+wirkung = {mana5 = 12}
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten; die ChatGPT-Recherche (ungeprüft) nannte es auch Mageblood Potion; Wert aus Classic"
+
+[[item]]
+name = "Greater Mageblood Elixir"
+id = 250341
+stufe = 55
+platz = "Regeneration"
+wirkung = {text = "stärkere Manaregeneration"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever, dazu Minor 250339 und Lesser 250340)"
+
+[[item]]
+name = "Elixir of Wicked Regeneration"
+id = 250336
+stufe = 55
+platz = "Regeneration"
+wirkung = {text = "Regeneration für Heiler"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Greater Cleric's Elixir"
+id = 250333
+stufe = 55
+platz = "Heilkraft"
+wirkung = {text = "Heilkraft"}
+schule = "heilung"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Tränke: gemeinsame Abklingzeit "trank"
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Major Healing Potion"
+id = 13446
+stufe = 45
+platz = "Heilung"
+wirkung = {heilung = 1050}
+cooldown = "trank"
+herkunft = "herstellen"
+quelle = "Itemdaten; in Forever Erste Hilfe (Rezeptdaten); Wert aus Classic, Mittel von 700–1400"
+
+[[item]]
+name = "Major Discolored Healing Potion"
+id = 241650
+stufe = 60
+platz = "Heilung"
+wirkung = {text = "Heilung (Alchemie-Variante in Forever)"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten, Alchemie-Rezept"
+
+[[item]]
+name = "Major Mana Potion"
+id = 13444
+stufe = 49
+platz = "Mana"
+wirkung = {mana = 1800}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic, Mittel von 1350–2250"
+
+[[item]]
+name = "Major Rejuvenation Potion"
+id = 18253
+stufe = 50
+platz = "Heilung"
+wirkung = {text = "Leben und Mana zugleich"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Major Mender's Potion"
+id = 250949
+stufe = 55
+platz = "Mana"
+wirkung = {text = "Heiler-Trank (neu)"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Major Frenzy Potion"
+id = 250943
+stufe = 55
+platz = "Kampftrank"
+wirkung = {text = "körperlicher Burst"}
+schule = "physisch"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Major Spellblasting Potion"
+id = 250937
+stufe = 55
+platz = "Kampftrank"
+wirkung = {text = "magischer Burst"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Mighty Rage Potion"
+id = 13442
+stufe = 46
+platz = "Kampftrank"
+wirkung = {wut = 60, staerke = 60}
+cooldown = "trank"
+nur_klasse = ["WARRIOR", "DRUID"]
+herkunft = "ah"
+quelle = "Itemdaten; Werte aus Classic (45–75 Wut, 60 Stärke für 20 s)"
+
+[[item]]
+name = "Greater Stoneshield Potion"
+id = 13455
+stufe = 46
+platz = "Kampftrank"          # Trank mit Trank-Cooldown: Alternative zu anderen Kampftränken, nicht zu Rüstungs-Elixieren (CA2)
+wirkung = {ruestung = 2000}
+dauer_min = 2
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Limited Invulnerability Potion"
+id = 3387
+stufe = 45
+platz = "Spezial"
+wirkung = {text = "6 s immun gegen körperlichen Schaden"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Free Action Potion"
+id = 5634
+stufe = 20
+platz = "Spezial"
+wirkung = {text = "immun gegen Betäubung und Verlangsamung, 30 s"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Living Action Potion"
+id = 20008
+stufe = 47
+platz = "Spezial"
+wirkung = {text = "befreit aus Kontrolle"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Swiftness Potion"
+id = 2459
+stufe = 5
+platz = "Spezial"
+wirkung = {text = "Laufgeschwindigkeit +50 %, 15 s"}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Greater Fire Protection Potion"
+id = 13457
+stufe = 48
+platz = "Schutztrank"
+wirkung = {text = "absorbiert Feuerschaden"}
+schule = "feuer"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Greater Frost Protection Potion"
+id = 13456
+stufe = 48
+platz = "Schutztrank"
+wirkung = {text = "absorbiert Frostschaden"}
+schule = "frost"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Greater Nature Protection Potion"
+id = 13458
+stufe = 48
+platz = "Schutztrank"
+wirkung = {text = "absorbiert Naturschaden"}
+schule = "natur"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Greater Shadow Protection Potion"
+id = 13459
+stufe = 48
+platz = "Schutztrank"
+wirkung = {text = "absorbiert Schattenschaden"}
+schule = "schatten"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Greater Arcane Protection Potion"
+id = 13461
+stufe = 48
+platz = "Schutztrank"
+wirkung = {text = "absorbiert Arkanschaden"}
+schule = "arkan"
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Potion of Beast Slaying"
+id = 250955
+stufe = 40
+platz = "Kampftrank"
+wirkung = {text = "mehr Schaden gegen Wildtiere"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Potion of Elemental Purging"
+id = 250954
+stufe = 40
+platz = "Kampftrank"
+wirkung = {text = "gegen Elementare"}
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Draught of Water Breathing"
+id = 5996
+stufe = 8
+platz = "Spezial"
+wirkung = {text = "Unterwasseratmung"}
+herkunft = "ah"
+quelle = "Itemdaten; die ChatGPT-Recherche (ungeprüft) nannte es Elixir of Water Breathing"
+
+[[item]]
+name = "Dark Rune"
+id = 20520
+platz = "Mana"
+wirkung = {text = "Mana gegen Leben"}
+cooldown = "rune"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Demonic Rune"
+id = 12662
+platz = "Mana"
+wirkung = {text = "Mana gegen Leben"}
+cooldown = "rune"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Essen: eine Speise gleichzeitig (Ausschluss "speise"), 15 Minuten, verloren beim Tod
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Steaming Stag Steak"
+id = 250071
+stufe = 45
+platz = "Speise"
+wirkung = {text = "Stärke"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever)"
+
+[[item]]
+name = "Smoked Desert Dumplings"
+id = 20452
+stufe = 45
+platz = "Speise"
+wirkung = {staerke = 20}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Mightfish Steak"
+id = 13934
+stufe = 45
+platz = "Speise"
+wirkung = {text = "Stärke"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten; Wirkung laut ChatGPT-Recherche (ungeprüft) (in Classic Ausdauer)"
+
+[[item]]
+name = "Swiftstrike Steak"
+id = 250072
+stufe = 45
+platz = "Speise"
+wirkung = {text = "Beweglichkeit"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever)"
+
+[[item]]
+name = "Grilled Squid"
+id = 13928
+stufe = 35
+platz = "Speise"
+wirkung = {text = "in Forever verändert, laut ChatGPT-Recherche (ungeprüft) Krit-Kandidat"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Savory Turtle Stew"
+id = 250068
+stufe = 45
+platz = "Speise"
+wirkung = {ausdauer = 20}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wert laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Clam Linguine"
+id = 250081
+stufe = 45
+platz = "Speise"
+wirkung = {ausdauer = 20}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wert laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Dirge's Kickin' Chimaerok Chops"
+id = 21023
+platz = "Speise"
+wirkung = {ausdauer = 25}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "herstellen"
+quelle = "Kochrezept in den Rezeptdaten; nie im AH gesehen; Wert laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Roasted Quail"
+id = 8952
+stufe = 45
+platz = "Speise"
+wirkung = {text = "einfaches Essen, kein Buff"}
+herkunft = "haendler"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Baked Salmon"
+id = 13935
+stufe = 45
+platz = "Speise"
+wirkung = {text = "Zaubermacht laut ChatGPT-Recherche (ungeprüft)"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Poached Sunscale Salmon"
+id = 13932
+stufe = 35
+platz = "Speise"
+wirkung = {text = "Regeneration"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Nightfin Soup"
+id = 13931
+stufe = 35
+platz = "Speise"
+wirkung = {mana5 = 8}
+dauer_min = 10
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Sage's Tea"
+id = 249870
+stufe = 45
+platz = "Speise"
+wirkung = {text = "Heiler-Getränk (neu)"}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (neu in Forever); Wirkung laut ChatGPT-Recherche (ungeprüft)"
+
+[[item]]
+name = "Dragonbreath Chili"
+id = 12217
+stufe = 25
+platz = "Spezial"
+wirkung = {text = "gelegentlich Feuerschaden"}
+schule = "feuer"
+dauer_min = 10
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Waffenbuffs: belegen eine Waffe
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Elemental Sharpening Stone"
+id = 18262
+stufe = 50
+platz = "Waffenstein"
+wirkung = {krit_prozent = 2}
+schule = "physisch"
+waffe = "Waffe"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Dense Sharpening Stone"
+id = 12404
+stufe = 35
+platz = "Waffenstein"
+wirkung = {waffenschaden = 8}
+schule = "physisch"
+waffe = "Waffe"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic (Klingenwaffen)"
+
+[[item]]
+name = "Dense Weightstone"
+id = 12643
+stufe = 35
+platz = "Waffenstein"
+wirkung = {waffenschaden = 8}
+schule = "physisch"
+waffe = "Waffe"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic (stumpfe Waffen)"
+
+[[item]]
+name = "Brilliant Wizard Oil"
+id = 20749
+stufe = 45
+platz = "Waffenstein"
+wirkung = {zaubermacht = 36, text = "+1 % Zauberkrit"}
+waffe = "Haupthand"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Werte aus Classic"
+
+[[item]]
+name = "Wizard Oil"
+id = 20750
+stufe = 40
+platz = "Waffenstein"
+wirkung = {zaubermacht = 24}
+waffe = "Haupthand"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Brilliant Mana Oil"
+id = 20748
+stufe = 45
+platz = "Waffenstein"
+wirkung = {mana5 = 12, text = "+25 Heilung"}
+schule = "heilung"
+waffe = "Haupthand"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten; Werte aus Classic"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Klassenbedarf und Sonstiges
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Heavy Runecloth Bandage"
+id = 14530
+platz = "Heilung"
+wirkung = {heilung = 2000}
+herkunft = "herstellen"
+quelle = "Itemdaten; Wert aus Classic"
+
+[[item]]
+name = "Flash Powder"
+id = 5140
+platz = "Spezial"
+wirkung = {text = "Reagenz für Verschwinden"}
+nur_klasse = ["ROGUE"]
+herkunft = "haendler"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Thorium Headed Arrow"
+id = 18042
+stufe = 52
+platz = "Munition"
+wirkung = {text = "Pfeile, Schaden je Schuss"}
+nur_klasse = ["HUNTER", "WARRIOR", "ROGUE"]
+herkunft = "herstellen"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Jagged Arrow"
+id = 11285
+stufe = 40
+platz = "Munition"
+wirkung = {text = "Pfeile vom Händler"}
+nur_klasse = ["HUNTER", "WARRIOR", "ROGUE"]
+herkunft = "haendler"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Thorium Shells"
+id = 15997
+stufe = 52
+platz = "Munition"
+wirkung = {text = "Kugeln, Schaden je Schuss"}
+nur_klasse = ["HUNTER", "WARRIOR", "ROGUE"]
+herkunft = "herstellen"
+quelle = "Itemdaten"
+
+[[item]]
+name = "Accurate Slugs"
+id = 11284
+stufe = 40
+platz = "Munition"
+wirkung = {text = "Kugeln vom Händler"}
+nur_klasse = ["HUNTER", "WARRIOR", "ROGUE"]
+herkunft = "haendler"
+quelle = "Itemdaten"
+
+# Offen für CA2/CA3: Schurkengifte (in unseren Item- und Rezeptdaten kommt kein einziges Schurkengift vor; Forever hat sie
+# vermutlich geändert), Tierfutter, Seelensteine/Gesundheitssteine (Hexer, selbst gemacht), Magierwasser (selbst gemacht).
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Ergänzt für die Pakete (CA2, 01.12.2026). Itemnummer und Mindeststufe aus den Tabellen oeff_item, rezept_alle und item.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[item]]
+name = "Elixir of Fire Power"
+id = 6373
+stufe = 18
+platz = "Schulbuff"
+wirkung = {text = "Feuerzauberschaden"}
+schule = "feuer"
+dauer_min = 30
+herkunft = "ah"
+quelle = "Itemdaten (Alchemie-Rezept); Dauer aus Classic. Einziges Feuer-Elixier in Forever, Greater Firepower gibt es nicht"
+
+[[item]]
+name = "Elixir of Greater Intellect"
+id = 9179
+stufe = 37
+platz = "Intelligenz"
+wirkung = {intelligenz = 25}
+dauer_min = 60
+herkunft = "ah"
+quelle = "Itemdaten (Alchemie-Rezept); Wirkung und Dauer aus Classic"
+
+[[item]]
+name = "Runn Tum Tuber Surprise"
+id = 18254
+stufe = 35
+platz = "Speise"
+wirkung = {intelligenz = 10}
+dauer_min = 15
+ausschluss = "speise"
+nach_tod = "verloren"
+herkunft = "ah"
+quelle = "Itemdaten (Kochrezept); Wirkung aus Classic"
+
+[[item]]
+name = "Superior Mana Potion"
+id = 13443
+stufe = 41
+platz = "Mana"
+wirkung = {mana = 1200}
+cooldown = "trank"
+herkunft = "ah"
+quelle = "Itemdaten (Alchemie-Rezept); Wert aus Classic, Mittel von 900–1500; günstigere Wahl als Major Mana Potion"
+
+# ===========================================================================================================================
+# Pakete (Consumable-Advisor-Plan, Stufe CA2): wiederverwendbare Auswahlpools je Rolle, nach Abschnitt 5 der ChatGPT-Recherche (ungeprüft) und der
+# Prüfliste (doku/Consumable-Advisor-Pruefung-2026-12-01.md). Eine Vorlage nennt sie mit  pakete = ["..."].
+# Übersicht, welche Vorlage welches Paket nutzt: doku/Consumable-Advisor-Vorlagen-2026-12-01.md.
+#
+#   kennung, name, rolle      wie bei einer Vorlage
+#   [[paket.platz]]           ein Buff-Platz; platz wie das Feld platz der Items in diesem Katalog
+#     alternativen            Itemnummern aus diesem Katalog; Reihenfolge = Rang (die erste ist die stärkste Wahl)
+#     verbrauch               Stück je Einheit der Aktivität: raid je Abend, dungeon je Run, farmen je Stunde. Fehlt raid, rechnet
+#                             die Abendregel aus der Dauer der gewählten Alternative (Stunden je Abend / Dauer, dazu die Tode).
+#                             Hat die erste Alternative keine Dauer (Tränke, Elixiere mit unbekannter Dauer), steht raid hier.
+#     nur_aktivitaet          der Platz zählt nur in diesen Aktivitäten
+#
+# Regeln aus der Prüfung:
+#   - Flasks zählen nur im Raid (nur_aktivitaet = ["raid"]): Für einen Dungeon-Run oder eine Farmstunde lohnt keine 2-Stunden-Flask.
+#   - Natural-Flasks wirken mit ihrem Zusatz nur in Mount Hyjal, Hyjal Summit und Barrow Deeps. Bei Nahkampf und Jäger stehen sie
+#     trotzdem vorn, weil zwei der drei ersten Raids dort liegen und Method sie empfiehlt; außerhalb der Zonen stuft die Wahl
+#     (buffwahl, wirkt_nur_in) sie herab, dann gilt die nächste Alternative (Titans). Bei Zauberern, Heilern, Tanks und Hybriden
+#     stehen sie hinter Supreme Power, Distilled Wisdom bzw. Titans.
+#   - Kein Elixir of Greater Firepower (gibt es in Forever nicht; 21546 ist Elixir of Holy Power). Feuer: Elixir of Fire Power.
+#   - Jujus nur als letzte, gefarmte Alternative (gebunden, nie aus dem AH).
+#   - Alle Mengen sind Schätzungen, nichts davon ist im Spiel gemessen. "1 h angenommen" heißt: 3 h Abend + 2 Tode = 5 je Abend.
+# ===========================================================================================================================
+
+# --- Nahkampf mit Stärke: Krieger Waffen und Furor -------------------------------------------------------------------------
+
+[[paket]]
+kennung = "nahkampf-staerke"
+name = "Nahkampf Stärke"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [274275, 274274, 13510]          # Natural Precision, Natural Aggression, Titans
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Stärke"
+alternativen = [250351, 9206, 13453, 250350, 12451]   # Grizzly, Greater Strength, Brute Force, Ferocity, Juju Power (gefarmt)
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}  # Grizzly ohne bekannte Dauer: 1 h angenommen
+
+[[paket.platz]]
+platz = "Beweglichkeit"
+alternativen = [13452, 9187]                     # Mongoose, Greater Agility
+verbrauch = {dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Alkohol"
+alternativen = [12820, 246948]                   # Winterfall Firewater, Distilled Firewater
+verbrauch = {dungeon = 2, farmen = 0}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250071, 20452, 13934]            # Steaming Stag Steak, Smoked Desert Dumplings, Mightfish Steak
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [18262, 12404, 12643]             # Elemental Sharpening Stone, Dense Sharpening Stone, Dense Weightstone
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [250943, 13442]                   # Major Frenzy, Mighty Rage (nur Krieger/Druide)
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]                   # Major Healing, Major Discolored Healing
+verbrauch = {raid = 2, dungeon = 1, farmen = 0}
+
+# --- Nahkampf mit Beweglichkeit: Schurke, Druide Katze ----------------------------------------------------------------------
+
+[[paket]]
+kennung = "nahkampf-beweglichkeit"
+name = "Nahkampf Beweglichkeit"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [274275, 274274, 13510]          # Natural Precision, Natural Aggression, Titans
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Beweglichkeit"
+alternativen = [13452, 9187]                     # Mongoose, Greater Agility
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Stärke"
+alternativen = [250351, 9206, 12451]             # Grizzly, Greater Strength, Juju Power (gefarmt)
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Alkohol"
+alternativen = [12820, 246948]                   # Winterfall Firewater, Distilled Firewater
+verbrauch = {dungeon = 2, farmen = 0}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250072, 13928]                   # Swiftstrike Steak, Grilled Squid
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [18262, 12404, 12643]             # Steine; Gifte fehlen in unseren Daten (offen)
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [250943, 13442]                   # Major Frenzy, Mighty Rage (nur Krieger/Druide)
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]
+verbrauch = {raid = 2, dungeon = 1, farmen = 0}
+
+# --- Fernkampf: Jäger -------------------------------------------------------------------------------------------------------
+
+[[paket]]
+kennung = "fernkampf"
+name = "Fernkampf"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [274274, 274273, 274276, 13510]   # Natural Aggression, Accuracy, Swiftness, Titans
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Beweglichkeit"
+alternativen = [13452, 250328, 9187]             # Mongoose, Cunning, Greater Agility
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250072, 13932]                   # Swiftstrike Steak, Poached Sunscale Salmon
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [250943]                          # Major Frenzy
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Mana"
+alternativen = [13444, 13443]                    # Major Mana, Superior Mana
+verbrauch = {raid = 3, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Munition"
+alternativen = [18042, 15997, 11285, 11284]      # Thorium-Pfeile, Thorium-Kugeln, Händlerpfeile, Händlerkugeln (je nach Waffe)
+verbrauch = {raid = 1000, dungeon = 400, farmen = 300}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]
+verbrauch = {raid = 2, dungeon = 1, farmen = 0}
+
+# --- Zauberschaden: Magier, Hexer, Schattenpriester, Gleichgewicht, Elementar -------------------------------------------------
+
+[[paket]]
+kennung = "magie"
+name = "Zauberschaden"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [13512, 274276, 274274]           # Supreme Power, Natural Swiftness, Natural Aggression
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Zaubermacht"
+alternativen = [13454]                           # Greater Arcane Elixir
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Intelligenz"
+alternativen = [250337, 9179, 13447]             # Owl, Greater Intellect, Elixir of the Sages
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}  # Owl ohne bekannte Dauer: 1 h angenommen
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [13935, 18254, 13931]             # Baked Salmon, Runn Tum Tuber Surprise, Nightfin Soup
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [20749, 20750]                    # Brilliant Wizard Oil, Wizard Oil
+verbrauch = {dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [250937]                          # Major Spellblasting
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Mana"
+alternativen = [13444, 13443, 12662, 20520]      # Major Mana, Superior Mana, Demonic Rune, Dark Rune
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Regeneration"
+alternativen = [250341, 20007]                   # Greater Mageblood, Mageblood: nur bei Manabedarf, vor allem beim Farmen
+verbrauch = {raid = 0, dungeon = 0, farmen = 1}
+
+# Schadensschulen: kleine Zusatzpakete; eine Vorlage nimmt das passende dazu. Gleicher Platz in zwei Paketen (Hexer Zerstörung:
+# Schatten und Feuer): die Alternativen hängen aneinander, der Verbrauch kommt vom ersten Paket.
+
+[[paket]]
+kennung = "magie-feuer"
+name = "Feuerzauber"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [6373]                            # Elixir of Fire Power
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket]]
+kennung = "magie-frost"
+name = "Frostzauber"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [17708]                           # Elixir of Frost Power
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket]]
+kennung = "magie-schatten"
+name = "Schattenzauber"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [9264]                            # Elixir of Shadow Power
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket]]
+kennung = "magie-natur"
+name = "Naturzauber"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [250343]                          # Elixir of Nature Power
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}  # ohne bekannte Dauer: 1 h angenommen
+
+[[paket]]
+kennung = "magie-heilig"
+name = "Heiligzauber"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [21546]                           # Elixir of Holy Power
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}  # ohne bekannte Dauer: 1 h angenommen
+
+# --- Heiler: Priester, Paladin Heilig, Schamane und Druide Wiederherstellung --------------------------------------------------
+
+[[paket]]
+kennung = "heiler"
+name = "Heiler"
+rolle = "Heiler"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [13511, 274276]                   # Distilled Wisdom, Natural Swiftness
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Heilkraft"
+alternativen = [250333]                          # Greater Cleric's Elixir
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}  # ohne bekannte Dauer: 1 h angenommen
+
+[[paket.platz]]
+platz = "Regeneration"
+alternativen = [250341, 20007, 250336]           # Greater Mageblood, Mageblood, Wicked Regeneration
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}  # Greater Mageblood ohne bekannte Dauer: 1 h angenommen
+
+[[paket.platz]]
+platz = "Intelligenz"
+alternativen = [250337, 9179, 13447]             # Owl, Greater Intellect, Elixir of the Sages
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [249870, 13931]                   # Sage's Tea, Nightfin Soup
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [20748]                           # Brilliant Mana Oil
+verbrauch = {dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Mana"
+alternativen = [250949, 13444, 13443, 12662, 20520]   # Major Mender's, Major Mana, Superior Mana, Demonic Rune, Dark Rune
+verbrauch = {raid = 5, dungeon = 2, farmen = 0}
+
+# --- Physischer Tank: Krieger Schutz, Druide Bär ----------------------------------------------------------------------------
+
+[[paket]]
+kennung = "tank-physisch"
+name = "Tank (körperlich)"
+rolle = "Tank"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [13510, 274275]                   # Titans, Natural Precision (mehr Bedrohung, weniger Leben)
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Rüstung/HP"
+alternativen = [250329, 13445, 250334]           # Phalanx, Greater Defense, Fortitude
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}  # Phalanx ohne bekannte Dauer: 1 h angenommen
+
+[[paket.platz]]
+platz = "Beweglichkeit"
+alternativen = [13452, 9187]                     # Mongoose, Greater Agility
+verbrauch = {dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Regeneration"
+alternativen = [20004]                           # Major Troll's Blood Elixir: Leben beim Farmen
+verbrauch = {raid = 0, dungeon = 0, farmen = 1}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250068, 250081, 21023, 20452]    # Savory Turtle Stew, Clam Linguine, Dirge's Chops, Smoked Desert Dumplings
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [12404, 18262, 12643]             # Dense Sharpening Stone, Elemental, Dense Weightstone
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [13455, 13442]                    # Greater Stoneshield, Mighty Rage (nur Krieger/Druide)
+verbrauch = {raid = 8, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]
+verbrauch = {raid = 3, dungeon = 2, farmen = 0}
+
+# --- Magischer Tank: Paladin Schutz ------------------------------------------------------------------------------------------
+
+[[paket]]
+kennung = "tank-magisch"
+name = "Tank (Zauber)"
+rolle = "Tank"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [13510, 13512]                    # Titans, Supreme Power (mehr Bedrohung)
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Rüstung/HP"
+alternativen = [250329, 13445, 250334]           # Phalanx, Greater Defense, Fortitude
+verbrauch = {raid = 5, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Zaubermacht"
+alternativen = [13454]                           # Greater Arcane Elixir
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Schulbuff"
+alternativen = [21546]                           # Elixir of Holy Power
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250068, 250081, 13935]           # Savory Turtle Stew, Clam Linguine, Baked Salmon
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [20749, 20750]                    # Brilliant Wizard Oil, Wizard Oil
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [13455]                           # Greater Stoneshield
+verbrauch = {raid = 8, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Mana"
+alternativen = [13444, 13443]                    # Major Mana, Superior Mana
+verbrauch = {raid = 3, dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]
+verbrauch = {raid = 3, dungeon = 2, farmen = 0}
+
+# --- Hybrid: Paladin Vergelter, Schamane Verstärkung ------------------------------------------------------------------------
+
+[[paket]]
+kennung = "hybrid"
+name = "Hybrid (Nahkampf und Zauber)"
+rolle = "Schaden"
+
+[[paket.platz]]
+platz = "Flask"
+alternativen = [13512, 274275, 274274]           # Supreme Power (Method für Verstärkung), Natural Precision, Natural Aggression
+nur_aktivitaet = ["raid"]
+
+[[paket.platz]]
+platz = "Stärke"
+alternativen = [250351, 9206, 12451]             # Grizzly, Greater Strength, Juju Power (gefarmt)
+verbrauch = {raid = 5, dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Beweglichkeit"
+alternativen = [13452, 9187]                     # Mongoose, Greater Agility
+verbrauch = {dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Zaubermacht"
+alternativen = [13454]                           # Greater Arcane Elixir: nur im Raid (Abendregel), für zauberlastige Builds
+verbrauch = {dungeon = 0, farmen = 0}
+
+[[paket.platz]]
+platz = "Speise"
+alternativen = [250071, 20452, 13935]            # Steaming Stag Steak, Smoked Desert Dumplings, Baked Salmon
+verbrauch = {dungeon = 2, farmen = 1}
+
+[[paket.platz]]
+platz = "Waffenstein"
+alternativen = [18262, 12404, 12643, 20749]      # Steine, Brilliant Wizard Oil (Schamanen-Waffenzauber gehen vor, offen)
+verbrauch = {dungeon = 1, farmen = 1}
+
+[[paket.platz]]
+platz = "Kampftrank"
+alternativen = [250943, 250937]                  # Major Frenzy, Major Spellblasting
+verbrauch = {raid = 4, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Mana"
+alternativen = [13444, 13443]                    # Major Mana, Superior Mana
+verbrauch = {raid = 2, dungeon = 1, farmen = 0}
+
+[[paket.platz]]
+platz = "Heilung"
+alternativen = [13446, 241650]
+verbrauch = {raid = 2, dungeon = 1, farmen = 0}

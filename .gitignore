@@ -1,0 +1,10 @@
+# Nicht in Git (Plan 4.3): Datenbank, Sicherungen, Berichte, Zwischendateien
+/daten/
+/berichte/
+/tests/tmp/
+__pycache__/
+*.pyc
+*.neu
+
+# Persoenliche Einstellungen (Verteilung): jeder legt sie mit 'python -m handel einrichten' an, Vorlage einstellungen.beispiel.toml
+/einstellungen.toml

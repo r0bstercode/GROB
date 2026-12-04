@@ -1,0 +1,504 @@
+# Versorgung: Buff-Katalog, Profile und Bestandsgrenzen, von Hand gepflegt (Raidvorbereitung-Plan, Abschnitte 7 und 9; Stufe V2).
+#
+# Das Programm liest die Datei bei jedem Seitenaufruf neu. Fehler brechen nichts ab: Sie stehen oben auf der Seite "Versorgung".
+# Der Mindestbestand jedes Items ist für den Eigenbedarf zurückgelegt; diese Stück erscheinen in keiner Verkaufs- oder
+# Verarbeitungsliste. Fehlt die Datei, gibt es keinen Katalog und keine solche Reservierung.
+#
+# Mengen:
+#   je Woche   = Summe über die Profile: verbrauch × einheiten_je_woche
+#   Mindest    = je Woche × mindest_wochen, Ziel = × ziel_wochen, Höchst = × hoechst_wochen (aufgerundet)
+#   Fehlt bei einem Item der Verbrauch für den Raid und hat es eine Wirkdauer, rechnet das Programm je Abend:
+#   stunden_je_abend × 60 / dauer_min (aufgerundet), dazu tode_je_abend, wenn nach_tod nicht "bleibt" ist.
+#   Wer eine Grenze fest haben will, schreibt mindest, ziel oder hoechst direkt in den Eintrag.
+#
+# Diese Datei ist der Katalog der Vorlage krieger-tank (vorlagen.toml). Sie gilt nur, wenn diese Vorlage gewählt ist: in
+# einstellungen.toml unter [versorgung] vorlage, über ein Profil oder weil der Hauptcharakter diese Klasse hat.
+# Die Startmengen stammen aus Abschnitt 9 des Plans und gehen von einem Haupttank aus: 2 Abende je Woche zu 3 Stunden, 3 Tode je
+# Abend. Sie sind geschätzt und werden nach dem ersten Raid durch den gemessenen Verbrauch ersetzt. Wer anders spielt, ändert die
+# Zahlen im eigenen Profil (Abende je Woche, Reserve) oder legt eine eigene Vorlage an. Dungeon und Farmen sind bisher nur bei
+# wenigen Items geschätzt.
+
+[allgemein]
+stunden_je_abend = 3      # Länge eines Raidabends
+tode_je_abend = 3         # erwartete eigene Tode je Abend; Buffs, die den Tod nicht überstehen, braucht man so oft zusätzlich
+mindest_wochen = 1        # Mindestbestand: eine Woche
+ziel_wochen = 2           # Zielbestand: zwei Wochen
+hoechst_wochen = 4        # Höchstbestand: darüber hinaus wird nicht gehortet
+
+# Profile: wer verbraucht. rang 1 wird zuerst bedient; ein späteres Profil bekommt nur, was die früheren übrig lassen.
+#   kennung             kurzer Name ohne Leerzeichen, so heißt das Profil in "verbrauch"
+#   einheit             "Abend", "Run" oder "Stunde"
+#   einheiten_je_woche  wie viele solche Einheiten in einer üblichen Woche anfallen
+
+[[profil]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[profil]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[profil]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 5
+
+# Items. Felder:
+#   name        englischer Name wie im Client
+#   id          Itemnummer; nur nötig für gebundene Items, die die Stammdaten nicht kennen (sonst sucht das Programm nach dem Namen)
+#   platz       Flask, Rüstung/HP, Stärke, Angriffskraft, Beweglichkeit, Regeneration, Speise, Alkohol, Waffenstein,
+#               Kampftrank, Schutztrank, Heilung, Spezial (nur für die Anzeige)
+#   wirkung     Tabelle, z. B. {hp = 400, ruestung = 500}; Schlüssel: hp, ruestung, staerke, ausdauer, beweglichkeit,
+#               angriffskraft, krit_prozent, hp5, heilung, absorbiert, alle_widerstaende, schattenwiderstand, waffenschaden, text
+#   dauer_min   Wirkdauer in Minuten, 0 = sofort
+#   ausschluss  Name einer Gruppe: Items derselben Gruppe stapeln vermutlich nicht. Bis die Buff-Beweise ein Paar gesehen
+#               haben, ist das eine Vermutung.
+#   cooldown    gemeinsame Abklingzeit, z. B. "trank"
+#   nach_tod    "bleibt", "verloren" oder "unbekannt"
+#   im_raid     hält der Buff im Raid: "ja", "nein" oder "unbekannt"
+#   herkunft    "ah", "haendler", "herstellen", "farmen" oder "quest"
+#   gebunden    true, wenn das Item nicht handelbar ist
+#   beleg       "gemessen" (im Spiel gesehen), "nachgelesen" (Quelle im Netz) oder "vermutet"; quelle: kurz woher
+#   verbrauch   Stück je Einheit des Profils, z. B. {raid = 12, dungeon = 2}
+#   mindest, ziel, hoechst   feste Grenzen statt der gerechneten
+
+# ---- Flask ----
+
+[[item]]
+name = "Flask of the Titans"
+platz = "Flask"
+wirkung = {hp = 1200}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+herkunft = "ah"
+beleg = "nachgelesen"
+quelle = "Plan 1.1: +1.200 HP, 2 Stunden, bleibt beim Tod (Netz)"
+verbrauch = {}            # Raid gerechnet: 3 h / 2 h = 2 je Abend, bleibt beim Tod → Mindest 4, Ziel 8
+
+[[item]]
+name = "Flask of Chromatic Resistance"
+platz = "Flask"
+wirkung = {alle_widerstaende = 25}
+dauer_min = 120
+ausschluss = "flask"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4 (Netz, nicht geprüft); nur bei Bedarf"
+verbrauch = {raid = 0}
+
+# ---- Rüstung und HP ----
+
+[[item]]
+name = "Elixir of the Phalanx"
+platz = "Rüstung/HP"
+wirkung = {hp = 400, ruestung = 500}
+dauer_min = 30
+ausschluss = "ruestung-hp"
+herkunft = "ah"
+beleg = "nachgelesen"
+quelle = "Plan 1.1: +400 HP, +500 Rüstung, 30 Minuten (Netz); Gruppe mit Greater Defense und Greater Fortitude vermutet"
+verbrauch = {raid = 8}    # Plan 9: Mindest 16, Ziel 32
+
+[[item]]
+name = "Elixir of Greater Defense"
+platz = "Rüstung/HP"
+wirkung = {ruestung = 450}
+dauer_min = 60
+ausschluss = "ruestung-hp"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4: +450 Rüstung, 1 Stunde (Netz, nicht geprüft); billige Alternative zu Phalanx"
+verbrauch = {raid = 0, dungeon = 1}
+
+[[item]]
+name = "Elixir of Greater Fortitude"
+platz = "Rüstung/HP"
+wirkung = {hp = 400}
+dauer_min = 60
+ausschluss = "ruestung-hp"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4: +400 HP (Netz, nicht geprüft); Dauer 1 Stunde vermutet"
+verbrauch = {raid = 0}
+
+# ---- Stärke ----
+
+[[item]]
+name = "Elixir of Greater Strength"
+platz = "Stärke"
+wirkung = {staerke = 25}
+dauer_min = 60
+ausschluss = "staerke"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung und Dauer nicht nachgelesen; laut Plan 1.3 stapelt es nicht mit Juju Power (Quelle unbestätigt)"
+verbrauch = {}            # Raid gerechnet: 3 h / 1 h = 3, dazu 3 Tode = 6 je Abend → Mindest 12, Ziel 24 (Plan 9)
+
+[[item]]
+name = "Juju Power"
+id = 12451                # Itemnummer aus den Taschen eines Charakters, gebunden
+platz = "Stärke"
+wirkung = {staerke = 30}
+dauer_min = 30
+ausschluss = "staerke"
+herkunft = "farmen"
+gebunden = true
+beleg = "vermutet"
+quelle = "Gibt es in Forever, wird gefarmt (30.11.2026); Wirkung nicht geprüft. Überschreibt es das Elixier, werden beide nacheinander verbraucht"
+verbrauch = {raid = 0}    # gefarmt, zählt mit dem Stärke-Elixier auf einen Platz
+
+[[item]]
+name = "Elixir of Brute Force"
+platz = "Stärke"
+wirkung = {staerke = 18, ausdauer = 18}
+dauer_min = 60
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4: +18 Stärke, +18 Ausdauer, 1 Stunde (Netz, nicht geprüft); ob es mit Greater Strength stapelt, ist offen"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Elixir of the Grizzly"
+platz = "Stärke"
+wirkung = {text = "Stärke und Krit"}
+dauer_min = 30
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4 (Netz, nicht geprüft)"
+verbrauch = {raid = 0}
+
+# ---- Angriffskraft ----
+
+[[item]]
+name = "Juju Might"
+platz = "Angriffskraft"
+wirkung = {angriffskraft = 40}
+dauer_min = 10
+ausschluss = "angriffskraft"
+herkunft = "farmen"
+gebunden = true
+beleg = "vermutet"
+quelle = "Itemnummer noch nicht gesehen (keine im Lager); Wirkung nicht geprüft"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Winterfall Firewater"
+platz = "Angriffskraft"
+wirkung = {angriffskraft = 35}
+dauer_min = 20
+ausschluss = "angriffskraft"
+herkunft = "farmen"
+beleg = "vermutet"
+quelle = "Plan 1.3: ob es in Forever noch wirkt, ist offen; 12 Stück im Lager"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Distilled Firewater"
+platz = "Angriffskraft"
+wirkung = {text = "Angriffskraft (Wert unbekannt)"}
+ausschluss = "angriffskraft"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.3: neues Item in Forever, Wirkung und Dauer unbekannt"
+verbrauch = {raid = 0}
+
+# ---- Beweglichkeit ----
+
+[[item]]
+name = "Elixir of the Mongoose"
+platz = "Beweglichkeit"
+wirkung = {beweglichkeit = 25, krit_prozent = 2}
+dauer_min = 30
+herkunft = "ah"
+beleg = "nachgelesen"
+quelle = "Plan 1.1: 30 Minuten in Forever (Netz); die Werte +25 Beweglichkeit, 2 % Krit sind nicht nachgelesen"
+verbrauch = {raid = 8}    # Plan 9: Mindest 16, Ziel 32
+
+[[item]]
+name = "Elixir of Ferocity"
+platz = "Beweglichkeit"
+wirkung = {text = "Stärke und Beweglichkeit"}
+dauer_min = 30
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4 (Netz, nicht geprüft)"
+verbrauch = {raid = 0}
+
+# ---- Regeneration ----
+
+[[item]]
+name = "Troll's Blood Elixir"
+platz = "Regeneration"
+wirkung = {text = "Lebensregeneration"}
+dauer_min = 60
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Dauer 1 Stunde laut Buff-Beweis vom 30.11.2026; Wirkung nicht gemessen"
+verbrauch = {raid = 0, farmen = 1}
+
+[[item]]
+name = "Major Troll's Blood Elixir"
+platz = "Regeneration"
+wirkung = {hp5 = 20}
+dauer_min = 60
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung aus dem Guide, nicht geprüft"
+verbrauch = {raid = 0}
+
+# ---- Speise ----
+
+[[item]]
+name = "Savory Turtle Stew"
+platz = "Speise"
+wirkung = {ausdauer = 20, hp = 200}
+dauer_min = 15
+ausschluss = "well-fed"
+herkunft = "ah"
+beleg = "gemessen"
+quelle = "Im Spiel gemessen am 30.11.2026: Well Fed +20 Ausdauer (+200 HP), 15 Minuten"
+verbrauch = {raid = 14}   # Plan 9: Mindest 28, Ziel 56
+
+[[item]]
+name = "Smoked Desert Dumplings"
+platz = "Speise"
+wirkung = {staerke = 20}
+dauer_min = 15
+ausschluss = "well-fed"
+herkunft = "ah"
+beleg = "nachgelesen"
+quelle = "Plan 1.1: +20 Stärke (Netz); Dauer 15 Minuten vermutet"
+verbrauch = {raid = 0, dungeon = 1}
+
+[[item]]
+name = "Plated Armorfish"
+platz = "Speise"
+wirkung = {ruestung = 150}
+dauer_min = 15
+ausschluss = "well-fed"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4 (Netz, nicht geprüft); Dauer vermutet"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Bear Bruscitti"
+platz = "Speise"
+wirkung = {staerke = 20}
+dauer_min = 15
+ausschluss = "well-fed"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4 (Netz, nicht geprüft); Dauer vermutet"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Dirge's Kickin' Chimaerok Chops"
+id = 21023                     # aus den Rezeptdaten des Clients (Produkt des Rezepts, rezept_alle)
+platz = "Speise"
+wirkung = {ausdauer = 25}
+dauer_min = 15
+ausschluss = "well-fed"
+herkunft = "herstellen"
+beleg = "vermutet"
+quelle = "Plan 1.2: in den Stammdaten nicht bekannt; ein Kochvorgang ergibt 5 Stück"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Dragonbreath Chili"
+platz = "Speise"
+wirkung = {text = "Feuerschaden bei Treffern"}
+dauer_min = 10
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.3: ob es mit Well Fed stapelt, ist nicht belegt"
+verbrauch = {raid = 0}
+
+# ---- Alkohol ----
+
+[[item]]
+name = "Rumsey Rum Black Label"
+platz = "Alkohol"
+wirkung = {ausdauer = 15}
+dauer_min = 15
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.3: ob es mit Well Fed stapelt, ist nicht belegt; Wirkung nicht geprüft"
+verbrauch = {raid = 0}
+
+# ---- Waffenstein ----
+
+[[item]]
+name = "Dense Sharpening Stone"
+platz = "Waffenstein"
+wirkung = {waffenschaden = 8}
+dauer_min = 30
+herkunft = "herstellen"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen; herstellbar mit Schmiedekunst"
+verbrauch = {raid = 6}    # Plan 9: Mindest 12, Ziel 24
+
+# ---- Kampftrank ----
+
+[[item]]
+name = "Greater Stoneshield Potion"
+platz = "Kampftrank"
+wirkung = {ruestung = 2000}
+dauer_min = 2
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen; Rezept laut Plan 1.1 geprüft"
+verbrauch = {raid = 12}   # Plan 9: Mindest 24, Ziel 48
+
+[[item]]
+name = "Mighty Rage Potion"
+platz = "Kampftrank"
+wirkung = {text = "Wut und Stärke für kurze Zeit"}
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen"
+verbrauch = {raid = 5}    # Plan 9: Mindest 10, Ziel 20
+
+[[item]]
+name = "Major Frenzy Potion"
+platz = "Kampftrank"
+wirkung = {angriffskraft = 80}
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.4: +80 Angriffskraft für 30 Sekunden, teilt den Trank-Cooldown (Netz, nicht geprüft)"
+verbrauch = {raid = 0}
+
+# ---- Schutztrank ----
+
+[[item]]
+name = "Greater Fire Protection Potion"
+platz = "Schutztrank"
+wirkung = {absorbiert = "1950–3250 Feuer"}
+dauer_min = 60
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 1.2: absorbiert 1.950 bis 3.250 (Netz); für Onyxia"
+verbrauch = {raid = 5}    # Plan 9: Mindest 10, Ziel 20
+
+[[item]]
+name = "Greater Shadow Protection Potion"
+platz = "Schutztrank"
+wirkung = {absorbiert = "1950–3250 Schatten"}
+dauer_min = 60
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 2.2: übrige Schutztränke erst, wenn die Bossmechaniken bekannt sind"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Greater Frost Protection Potion"
+platz = "Schutztrank"
+wirkung = {absorbiert = "1950–3250 Frost"}
+dauer_min = 60
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 2.2: übrige Schutztränke erst, wenn die Bossmechaniken bekannt sind"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Greater Nature Protection Potion"
+platz = "Schutztrank"
+wirkung = {absorbiert = "1950–3250 Natur"}
+dauer_min = 60
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 2.2: übrige Schutztränke erst, wenn die Bossmechaniken bekannt sind"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Greater Arcane Protection Potion"
+platz = "Schutztrank"
+wirkung = {absorbiert = "1950–3250 Arkan"}
+dauer_min = 60
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Plan 2.2: übrige Schutztränke erst, wenn die Bossmechaniken bekannt sind"
+verbrauch = {raid = 0}
+
+# ---- Heilung ----
+
+[[item]]
+name = "Major Healing Potion"
+platz = "Heilung"
+wirkung = {heilung = "1050–1750"}
+cooldown = "trank"
+herkunft = "herstellen"
+beleg = "nachgelesen"
+quelle = "Plan 1.1: herstellbar mit Rezept; Heilwert nicht nachgelesen"
+verbrauch = {raid = 8}    # Plan 9: Mindest 16, Ziel 32
+
+[[item]]
+name = "Heavy Runecloth Bandage"
+platz = "Heilung"
+wirkung = {heilung = 2000}
+cooldown = "verband"
+herkunft = "herstellen"
+beleg = "vermutet"
+quelle = "Heilwert nicht nachgelesen; herstellbar mit Erster Hilfe"
+verbrauch = {raid = 10}   # Plan 9: Mindest 20, Ziel 40
+
+# ---- Spezial ----
+
+[[item]]
+name = "Limited Invulnerability Potion"
+platz = "Spezial"
+wirkung = {text = "kurz immun gegen körperliche Angriffe"}
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen"
+verbrauch = {raid = 2.5}  # Plan 9: Mindest 5, Ziel 10
+
+[[item]]
+name = "Free Action Potion"
+platz = "Spezial"
+wirkung = {text = "immun gegen Betäubung und Verlangsamung"}
+cooldown = "trank"
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen"
+verbrauch = {raid = 2.5}  # Plan 9: Mindest 5, Ziel 10
+
+[[item]]
+name = "Gift of Arthas"
+platz = "Spezial"
+wirkung = {schattenwiderstand = 10}
+dauer_min = 30
+herkunft = "ah"
+beleg = "vermutet"
+quelle = "Wirkung nicht nachgelesen"
+verbrauch = {raid = 0}
+
+[[item]]
+name = "Lung Juice Cocktail"
+platz = "Spezial"
+wirkung = {ausdauer = 25}
+dauer_min = 60
+im_raid = "unbekannt"
+herkunft = "quest"
+gebunden = true
+beleg = "vermutet"
+quelle = "Plan 1.3: ob es die Quest gibt und der Buff im Raid hält, ist nicht belegt; Itemnummer noch nicht gesehen"
+verbrauch = {raid = 0}

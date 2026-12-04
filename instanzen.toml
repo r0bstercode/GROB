@@ -1,0 +1,261 @@
+# Instanzen und Aktivitätszusätze (Consumable-Advisor-Plan, Stufe CA4), von Hand gepflegt.
+#
+# Hier steht, WO gespielt wird (Instanz oder Zone) und welche Zusatz-Verbrauchsgüter eine Tätigkeit nahelegt. Was ein Item ist,
+# steht in verbrauchsgueter.toml; hier werden Items nur mit ihrer Itemnummer genannt. Eine Nummer, die dort fehlt, fällt weg.
+#
+# [[instanz]]
+#   kennung   kurzer, eindeutiger Name ohne Leerzeichen
+#   name      Anzeigename
+#   art       "Raid", "Dungeon" oder "Zone"
+#   zone      Zonenname, wie ihn das Spiel im englischen Client meldet (GetRealZoneText). Damit prüft das Tool, ob ein Item mit
+#             wirkt_nur_in (Natural-Flasks) hier voll wirkt. Groß/Klein ist egal.
+#   schutz    Schadensschulen, für die Schutztränke hier situativ sinnvoll sind (feuer, frost, natur, schatten, arkan ...).
+#             Grundregel: Schutztränke nie pauschal auf die Liste. Nur eintragen, wenn es gut begründet ist; sonst leer lassen
+#             und im hinweis sagen, was vermutet wird.
+#   spieler   Raidgröße (optional)
+#   offen_ab  Tag der Öffnung, JJJJ-MM-TT (optional)
+#   hinweis, beleg ("nachgelesen" oder "vermutet"), quelle
+#
+# [[zusatz]]
+#   kennung, name, items (Itemnummern aus verbrauchsgueter.toml; leer, wenn der Katalog nichts Passendes hat), hinweis, quelle
+#
+# Belege (Stand 01.12.2026): Instanzliste und Zusätze aus einer ChatGPT-Recherche (ungeprüft)
+# (interne Notiz, Abschnitte 6 und 7). Raidgrößen und Öffnung aus ereignisse.toml (Blizzard-Übersicht). Die Zonennamen "Dire Maul" und
+# "Stratholme" stehen so in unseren Farmrunden; die übrigen sind die bekannten Namen aus dem Spiel, aber bei uns noch nicht gesehen.
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Raids (Öffnung 9.12.2026)
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[instanz]]
+kennung = "onyxia"
+name = "Onyxia's Lair"
+art = "Raid"
+zone = "Onyxia's Lair"
+spieler = 40
+offen_ab = "2026-12-09"
+schutz = ["feuer"]
+hinweis = "Onyxia speit Feuer (Atem, Feuerbälle, Lavaspalten in Phase 3). Feuerschutztränke sind hier sinnvoll, Feuerwiderstand je nach Rolle."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7; Raidvorbereitung-Plan (Feuerschutz-Preise steigen vor der Öffnung)"
+
+[[instanz]]
+kennung = "hyjal-summit"
+name = "Hyjal Summit"
+art = "Raid"
+zone = "Hyjal Summit"
+spieler = 20
+offen_ab = "2026-12-09"
+schutz = []
+hinweis = "Natural-Flasks wirken hier voll. Schutztränke hängen von den Bossen ab; das ist noch nicht bekannt, deshalb keine."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7; ereignisse.toml (Blizzard-Raidübersicht); Zonenname noch nicht im Spiel gesehen"
+
+[[instanz]]
+kennung = "barrow-deeps"
+name = "Barrow Deeps"
+art = "Raid"
+zone = "Barrow Deeps"
+spieler = 10
+offen_ab = "2026-12-09"
+schutz = []
+hinweis = "Natural-Flasks wirken hier voll. Schutztränke hängen von den Bossen ab; das ist noch nicht bekannt, deshalb keine."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7; ereignisse.toml (Blizzard-Raidübersicht); Zonenname noch nicht im Spiel gesehen"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Zone mit Natural-Flask-Wirkung
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[instanz]]
+kennung = "mount-hyjal"
+name = "Mount Hyjal"
+art = "Zone"
+zone = "Mount Hyjal"
+schutz = []
+hinweis = "Offene Zone; Natural-Flasks wirken hier voll. Hier wächst Death Lotus."
+beleg = "vermutet"
+quelle = "Consumable-Advisor-Pruefung (Natural-Flasks); Raidvorbereitung-Plan (Death Lotus)"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Dungeons
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[instanz]]
+kennung = "scholomance"
+name = "Scholomance"
+art = "Dungeon"
+zone = "Scholomance"
+schutz = []
+hinweis = "Rollenbuffs reichen. Die ChatGPT-Recherche (ungeprüft) nennt Schutz gegen magische Effekte, aber keinen bestimmten Trank; deshalb keiner."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7"
+
+[[instanz]]
+kennung = "stratholme"
+name = "Stratholme"
+art = "Dungeon"
+zone = "Stratholme"
+schutz = []
+hinweis = "Rollenbuffs reichen. Feuer- oder Schattenschutz nur bei bestimmten Gegnern; erst eintragen, wenn es sich im Spiel zeigt."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7; Zonenname aus unseren Farmrunden"
+
+[[instanz]]
+kennung = "brd"
+name = "Blackrock Depths"
+art = "Dungeon"
+zone = "Blackrock Depths"
+schutz = []
+hinweis = "Rollenbuffs reichen. Feuerschutz nur situativ (einzelne Bosse); deshalb nicht pauschal."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7"
+
+# Obere und untere Blackrock Spire melden im Spiel dieselbe Zone "Blackrock Spire". Wer nur die Zone kennt, bekommt die
+# zuerst genannte Instanz (LBRS). Für die Tränke macht das heute keinen Unterschied, beide haben keinen Pflichtschutz.
+
+[[instanz]]
+kennung = "lbrs"
+name = "Lower Blackrock Spire"
+art = "Dungeon"
+zone = "Blackrock Spire"
+schutz = []
+hinweis = "Rollenbuffs reichen. Schutz nur situativ; deshalb nicht pauschal."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7"
+
+[[instanz]]
+kennung = "ubrs"
+name = "Upper Blackrock Spire"
+art = "Dungeon"
+zone = "Blackrock Spire"
+schutz = []
+hinweis = "Rollenbuffs reichen. Feuerschutz nur situativ (Drachen); deshalb nicht pauschal."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7"
+
+[[instanz]]
+kennung = "dire-maul"
+name = "Dire Maul"
+art = "Dungeon"
+zone = "Dire Maul"
+schutz = []
+hinweis = "Rollenbuffs und Mana reichen. Schutztränke nur situativ; deshalb nicht pauschal."
+beleg = "vermutet"
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 7; Zonenname aus unseren Farmrunden"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Aktivitätszusätze (ChatGPT-Recherche (ungeprüft), Abschnitt 6): was eine Tätigkeit zusätzlich zur Vorlage nahelegt
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[[zusatz]]
+kennung = "angeln"
+name = "Angeln"
+items = []
+hinweis = "Angelköder und Angel-Boni stehen noch nicht im Katalog."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "bergbau"
+name = "Bergbau"
+items = [2459]
+hinweis = "Schneller laufen und notfalls fliehen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "kraeuter"
+name = "Kräuterkunde"
+items = [2459]
+hinweis = "Schneller laufen und notfalls fliehen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "kuerschnern"
+name = "Kürschnern"
+items = []
+hinweis = "Nur die Schadensbuffs der eigenen Vorlage; kein eigenes Item."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "aoe"
+name = "Flächenschaden-Farmen"
+items = [13444, 20520, 12662]
+hinweis = "Viel Mana und schnelle Erholung zwischen den Gruppen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "elite"
+name = "Elitegegner farmen"
+items = [13446, 13455, 13445, 250334, 14530]
+hinweis = "Mehr Leben und Rüstung, Heiltränke und Verbände."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "untote"
+name = "Untote farmen"
+items = []
+hinweis = "Ein Trank gegen Untote steht noch nicht im Katalog."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "daemonen"
+name = "Dämonen farmen"
+items = []
+hinweis = "Ein Trank gegen Dämonen steht noch nicht im Katalog."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "wildtiere"
+name = "Wildtiere farmen"
+items = [250955]
+hinweis = "Mehr Schaden gegen Wildtiere."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "elementare"
+name = "Elementare farmen"
+items = [250954]
+hinweis = "Mehr Schaden gegen Elementare."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "unterwasser"
+name = "Unter Wasser farmen"
+items = [5996]
+hinweis = "Länger unter Wasser atmen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6 (dort Elixir of Water Breathing genannt)"
+
+[[zusatz]]
+kennung = "dungeon-tank"
+name = "Dungeon als Tank"
+items = [13455, 13446, 3387]
+hinweis = "Mehr Rüstung und Notfalltränke."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "dungeon-heiler"
+name = "Dungeon als Heiler"
+items = [13444, 250949, 20520, 12662]
+hinweis = "Mana nachfüllen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "raid-progress"
+name = "Raid, neue Bosse"
+items = [13446, 18253, 3387, 5634]
+hinweis = "Überleben zählt; dazu die Schutztränke der Instanz."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "raid-farm"
+name = "Raid, bekannte Bosse"
+items = []
+hinweis = "Nichts zusätzlich; die Kostenstrategie sparsam oder Preis-Leistung wählen."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"
+
+[[zusatz]]
+kennung = "speedrun"
+name = "Speedrun"
+items = [2459]
+hinweis = "Schneller laufen; sonst die stärksten Schadensbuffs der Vorlage (Kostenstrategie Maximum)."
+quelle = "ChatGPT-Recherche (ungeprüft), Abschnitt 6"

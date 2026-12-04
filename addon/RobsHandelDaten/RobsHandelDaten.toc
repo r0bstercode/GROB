@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: GROB-Daten
+## Notes: Die Daten des Handelsassistenten für GROB. Nur das Programm schreibt hier; ein Update von GROB lässt diesen Ordner stehen.
+## Author: Rob
+
+Daten.lua

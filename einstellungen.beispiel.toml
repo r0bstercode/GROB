@@ -1,0 +1,313 @@
+# Einstellungen des Handelsassistenten: Vorlage ohne persönliche Werte.
+# Nicht von Hand kopieren: „python -m handel einrichten“ sucht Spielordner, Account, Realm und Markt und legt daraus die
+# Datei einstellungen.toml an. Die leeren Werte unter [pfade], [markt] und [quellen] setzt dieser Befehl ein.
+# Jede Zeile ist kommentiert. Der Sammler liest die Datei beim Start und bei jeder Änderung neu
+# und speichert jede Fassung in der Datenbank (Tabelle konfig_version).
+# Geänderte Pfade und ein geänderter Port wirken erst nach einem Neustart (Stopp.cmd, dann Start.cmd).
+
+[pfade]
+# Spielordner. Hier wird nur gelesen.
+wow = ''
+# Name des Account-Ordners unter WTF\Account.
+account = ''
+
+[markt]
+# Schlüssel unseres Auktionshauses in der TSM-Preisdatei (Realm und Fraktion).
+realm = ''
+# Schlüssel der Region in der TSM-Preisdatei.
+region = ''
+# Realm-Name in den TSM-SavedVariables (Schlüssel der Form r@PvP@internalData@...).
+tsm_realm = ''
+
+[sammler]
+# Wie oft die Quelldateien auf Änderungen geprüft werden, in Sekunden.
+takt_sekunden = 5
+# Eine Datei wird erst gelesen, wenn sie so viele Sekunden unverändert ist.
+ruhe_sekunden = 2
+# Ab diesem Abstand zwischen zwei Stundenständen wird eine Lücke vermerkt. Gemessen: 90 % der Abstände unter 68 Minuten.
+luecke_minuten = 75
+# Ab diesem Abstand zwischen zwei Tagesständen wird eine Lücke vermerkt.
+luecke_tag_stunden = 26
+# Ankerwerte für die Formatprüfung: Diese Items müssen in jedem Stand vorkommen und plausible Werte haben.
+anker_items = ['i:14047', 'i:12360']   # Runecloth, Arcanite Bar
+
+[status]
+# Die Statusseite lauscht nur auf diesem Rechner (127.0.0.1) unter diesem Port.
+port = 8765
+
+[sicherung]
+# So viele tägliche Kopien der Datenbank bleiben in daten\sicherung.
+staende = 3
+# Dazu bleibt die erste Kopie jeder Woche (so viele Wochen) und jedes Monats (so viele Monate). So lässt sich auch ein Schaden
+# beheben, der erst nach Tagen auffällt. Jede Kopie ist so groß wie die Datenbank: mit 3/4/3 sind es höchstens zehn Kopien.
+wochen = 4
+monate = 3
+# Sicherungen vor einem Umbau (handel-vor-umbau-…, handel-vor-listen-…, handel-vor-belege-…) gehen nach so vielen Tagen weg.
+# Die jüngste jeder Art bleibt immer. 0 = nur die jüngste jeder Art behalten.
+umbau_tage = 14
+
+[verdichtung]
+# Einmal am Tag (nach der Sicherung des Tages) fasst der Sammler Stundenpunkte des Marktanbieters (oeff_preis), die älter als
+# `tage` Tage sind, zu einem Tageswert je Item zusammen (herkunft 'verdichtet'; ein Tageswert des Anbieters hat Vorrang) und
+# behält von den Kennzahlen des Anbieters je Item und Tag nur die letzte. Orderbücher, Entscheidungen, TSM-Stände und die
+# Items des Vergleichskorbs bleiben vollständig. Mindestens 75 Tage: die Engine liest 60 Tage Stundenverlauf, ein Rückblick
+# 14 Tage davor. Ist [versorgung] vergleich_tage größer, gilt dieser Wert (plus zwei Tage).
+an = true
+tage = 90
+
+[besuch]
+# Ein Gang ans Auktionshaus "lohnt", wenn er je aktiver Minute mindestens so viel Kupfer mehr bringt als der Händler
+# (5000 = 0,5 g) und zusammen mindestens den Mindestwert (30000 = 3 g). Beides sind Startwerte, keine Messwerte.
+schwelle_kupfer_je_minute = 5000
+mindestwert_kupfer = 30000
+# Geschätzte Minuten: Charakter wechseln, Post holen, ins AH schauen, je eingestelltem Posten.
+minuten_wechsel = 1.0
+minuten_post = 1.0
+minuten_scan = 0.5
+minuten_je_einstellung = 0.3
+# Für die Seite „Zeit“: ein Gang zum Händler und die Dauer einer Herstellung. Ebenfalls geschätzt, nicht gemessen.
+minuten_haendler = 2.0
+sekunden_je_herstellung = 3.0
+
+[liquide]
+# Pflichtfilter für Kaufkandidaten: nur Ware, die sich dreht. Regionale Zahlen, Mittel je Auktionshaus.
+verkaeufe_pro_tag_min = 5
+# Ab dieser Verkaufsquote liefen bei dir höchstens 21 % der Auktionen ab.
+verkaufsquote_min = 0.40
+
+[order]
+# Kaufkandidaten (Probebetrieb, keine Kaufempfehlung). Alle Werte sind Startwerte aus dem Plan, Abschnitt 7.4 bis 7.6.
+# Preisdelle: Mindestpreis höchstens 85 % des Normalpreises.
+abschlag_delle = 0.85
+# Ausreißer: Mindestpreis höchstens 75 % des aktuellen Werts, und der aktuelle Wert mindestens 90 % des Normalpreises.
+ausreisser = 0.75
+akt_min = 0.90
+# Mindestmarge in der Kaufgrenze und Mindestgewinn je Order in Kupfer (20000 = 2 g).
+marge_min = 0.10
+gewinn_je_order_min = 20000
+# Je Order höchstens dieser Anteil der regionalen Tagesmenge; mindestens so viele Auktionen müssen im AH stehen.
+anteil_tagesmenge = 0.10
+auktionen_min = 5
+# Höchstens so viel Kupfer je Item (300000 = 30 g) und je Order ohne eigene Verkäufe des Items (100000 = 10 g).
+je_item_hoechstens = 300000
+einsatz_ohne_eigene_verkaeufe = 100000
+# Unser Marktwert geteilt durch den regionalen muss in diesem Band liegen.
+realm_region_min = 0.60
+realm_region_max = 1.55
+
+[papier]
+# Probekonto: gerechnetes Gold, kein echtes. Startbetrag in Kupfer (2000000 = 200 g).
+startkapital = 2000000
+# Angenommener täglicher Besuch am AH (volle Stunde, Ortszeit): Dann wird Gekauftes eingestellt.
+besuch_stunde = 19
+# Nach so vielen Tagen endet eine Position spätestens zum Händlerpreis.
+raus_nach_tagen = 10
+
+[alarm]
+# Ton und Windows-Benachrichtigung, wenn sich ein Gang ans Auktionshaus lohnt. Steht auf aus: Die Seite "Besuch"
+# zeigt dann nur an, wann ein Alarm gekommen wäre. Zum Einschalten true eintragen; ein Neustart ist nicht nötig.
+an = false
+# Nur melden, wenn Wow.exe läuft.
+nur_wenn_wow_laeuft = false
+# Höchstens so viele Alarme am Tag und mindestens so viele Minuten Abstand.
+hoechstens_je_tag = 3
+abstand_minuten = 60
+# Kein Alarm, wenn der Preisstand älter ist als so viele Minuten.
+preis_hoechstens_minuten = 75
+# Zeiten ohne Alarm, zum Beispiel ['23:00-07:00']. Leer heißt: zu jeder Tageszeit.
+ruhezeiten = []
+
+[schalter]
+# Getrennte Schalter (Plan 17.6). Jede Änderung wird als neue Fassung gespeichert und steht auf der Statusseite.
+# lokale_ki und cloud_anbieter haben noch keinen Code: Wer dort true einträgt, bekommt eine Fehlermeldung.
+lokale_ki = false
+# Schalter 2: lesende Abrufe der Marktquelle aus [quellen], sonst nichts. Gesendet wird nichts Eigenes: In der Anfrage
+# stehen nur Markt, Item-Nummer und Zeitraum. Zum Einschalten true eintragen; ein Neustart ist nicht nötig.
+oeffentliche_quellen = false
+cloud_anbieter = false
+# Update-Prüfung: Einmal am Tag fragt GROB bei GitHub (github.com/r0bstercode/GROB), ob es eine neue Fassung gibt, und zeigt
+# dann auf der Übersicht einen Link zum Herunterladen. Gesendet wird nichts Eigenes, geladen wird nichts. Abschalten: false.
+update_pruefung = true
+
+[quellen]
+# Öffentliche Marktquelle: Forever AH (forever-ah.com), Daten aus Blizzards Battle.net API, etwa eine Anfrage je Sekunde.
+anbieter = 'foreverah'
+# Unser Auktionshaus beim Anbieter: Region, Ruleset und Hausnummer (zum Beispiel EU, PvP, Horde = eu-2-113). Der Import prüft
+# das bei jedem neuen Marktstand gegen den zeitgleichen TSM-Stand; ohne bestandene Prüfung gehen die Daten nicht in Hinweise ein.
+# Nötig nur mit Schalter 2 (oeffentliche_quellen = true); „python -m handel einrichten“ setzt die Werte ein, wenn es das Haus kennt.
+region = ''
+ruleset = 2
+haus = 0
+# Die Marktübersicht wird frühestens so viele Minuten nach dem letzten Stand wieder geholt (der Anbieter liest stündlich).
+uebersicht_minuten = 55
+# Orderbücher (Preisstufen mit Stückzahl) und das Abrufprotokoll bleiben so viele Tage.
+orderbuch_tage = 3650      # seit 30.11.2026 dauerhaft: Orderbuecher rund um die Raidoeffnung lassen sich nicht nachholen (doku/Marktdaten-H1-H9-2026-11-30.md)
+# `python -m handel import` ohne Zahl holt die Einzelhistorie für so viele Items aus der Warteschlange.
+erste_runde = 30
+# Startuniversum: Für diese Items werden Stunden- und Tageshistorie und das Orderbuch einzeln geholt (englische Namen).
+start_items = []           # zum Beispiel ['Thorium Bar', 'Runecloth']
+# Für diese Rezepte kommen Produkt, alle Zutaten und deren selbst herstellbare Vorstufen dazu.
+start_rezepte = []
+# Raidkorb als Vorschlag, bis auf der Seite Raidkorb ein Raid angelegt ist: [Name, Stück], zum Beispiel [['Major Healing Potion', 10]].
+raidkorb_vorschlag = []
+
+# Versorgung (doku/Raidvorbereitung-Plan-2026-11-30.md, Stufe V1): Verbrauchsgüter, deren Preis und Orderbuch zu jedem Marktstand
+# geholt werden, damit vor der Raidöffnung ein Verlauf da ist. Die Zutaten ihrer Rezepte kommen von selbst dazu (Verlauf, Orderbuch
+# einmal am Tag). Gebundene Items (Jujus, Lung Juice) stehen nicht hier: Sie werden nicht gehandelt.
+vorrat_items = []          # zum Beispiel ['Flask of the Titans', 'Major Healing Potion', 'Elixir of the Mongoose']
+# Ankeritems für die Plausibilitätsprüfung der öffentlichen Marktdaten: Diese Items müssen beim Anbieter und in der TSM-Preisdatei
+# ähnliche Preise haben, sonst gehen die Daten nicht in Hinweise ein. Leer heißt: dieselben wie [sammler] anker_items.
+anker_items = []           # zum Beispiel ['i:12359', 'i:13455']   (Thorium Bar, Greater Stoneshield Potion)
+
+[herstellung]
+# Berufe, für die das Tool Herstellung rechnet (Namen wie im Spiel auf Englisch, zum Beispiel ['Blacksmithing']).
+# Leer heißt: das Tool nimmt die Herstellungsberufe deiner eigenen Charaktere, sobald das Addon sie einmal gesehen hat.
+berufe = []
+
+[investition]
+# Investitionsdurchlauf auf der Seite „Chancen“: Was lässt sich heute mit dem verfügbaren Gold und leerem Inventar herstellen,
+# und zu welchem Preis müsstest du verkaufen, damit der Einkauf aufgeht? Das Tool kauft nichts; es rechnet und nennt Prüfzeilen.
+# Verfügbar ist das Gold aller Charaktere minus eiserne Reserve ([budget] eiserne_reserve_kupfer); ein eigenes Handelsbudget gibt
+# es nicht mehr. Eine alte Zeile budget_kupfer = ... stört nicht: Sie wird geduldet und nicht mehr verwendet.
+# Rezepte, die verglichen werden (englische Namen). Der Sammler holt für sie Historie und Preisstufen zu jedem Marktstand.
+rezepte = []
+# Dazu alle Rezepte, die ein eigener Charakter kann und deren Produkt heute am AH angeboten wird. Genau gerechnet werden
+# nur die besten einer groben Vorauswahl; auf der Seite stehen höchstens drei Karten, alle Ergebnisse im Marktbericht.
+eigene_rezepte = true
+kandidaten_hoechstens = 40
+# Ist auf der Seite Raidkorb ein Raid angelegt, geht sein Einkauf vom verfügbaren Gold ab, bevor ein Handelsrezept etwas bekommt.
+raid_zuerst = true
+# Der Charakter, der am AH einkauft. Sein Gold steht neben dem verfügbaren Gold; leer = der reichste Charakter.
+charakter = ''
+
+[versorgung]
+# Einkaufszettel der Versorgung (doku/Raidvorbereitung-Plan-2026-11-30.md, Stufe V4). Das Tool kauft nichts und sagt keine Preise
+# voraus: Es vergleicht den heutigen Preis mit dem eigenen Verlauf und verteilt den Kauf. Grenzen je Item stehen in versorgung.toml.
+# Bis zu diesem Tag soll der Mindestbestand im Lager liegen, zum Beispiel zwei Tage vor einer Raidöffnung.
+# Datum JJJJ-MM-TT oder leer ('') für keine Frist.
+frist = ''
+# Vorlage für den Vorrat (Name aus vorlagen.toml), also welche Verbrauchsgüter du für deine Spielweise brauchst.
+# Leer heißt: das Tool leitet sie aus der Klasse deines Hauptcharakters ab; passt keine Vorlage, gibt es keinen Vorrat.
+vorlage = ''
+# Ist die Frist höchstens so viele Tage entfernt (oder schon vorbei), wird bis zum Mindestbestand auch bei teurem Preis gekauft.
+frist_nah_tage = 10
+# Kostet das Auffüllen vom Mindest- bis zum Zielbestand höchstens so viel Kupfer (100000 = 10 g), wird es sofort mitgekauft,
+# außer der Preis ist teuer. Warten lohnt bei so kleinen Beträgen nicht.
+billig_grenze_kupfer = 100000
+# Preiszustand gegen die Mitte der letzten vergleich_tage Tage (Median der Tagesmediane des billigsten Angebots, ohne heute):
+# günstig ab 5 % darunter, teuer ab 10 % darüber, dazwischen normal. Unter 3 Tagen Verlauf heißt es "zu wenig Daten".
+guenstig_unter = 0.05
+teuer_ueber = 0.10
+vergleich_tage = 14
+# Über den Zielbestand hinaus bis zum Höchstbestand nur, wenn höchstens so viel Prozent der Stundenpreise im Vergleichszeitraum
+# billiger waren als heute (10 = unterstes Zehntel) und mindestens so viele Tage Verlauf da sind.
+hort_perzentil = 10
+hort_mindesttage = 7
+
+[herstellen_oder_kaufen]
+# Fertig kaufen oder selbst herstellen (Kaufliste, Einkaufszettel, Vorrat und Wagen): Kann ein eigener Charakter ein Item herstellen,
+# rechnet GROB beide Wege mit denselben Preisen: fertig kaufen gegen Zutaten (aus dem Lager zuerst, zum Erlös, der dir dadurch
+# entgeht; der Rest gekauft) plus Herstellen. Der andere Weg gilt erst, wenn er um mindestens wechsel_anteil (0.05 = 5 %) UND
+# mindestens wechsel_kupfer (5000 = 50 s) billiger ist; so kippt der Weg bei kleinen Unterschieden nicht hin und her.
+# Ausgangsweg ist "herstellen", wenn der Katalog das Item so nennt, sonst "kaufen". Ein Weg, den du in der Liste von Hand
+# einstellst, gilt immer.
+wechsel_anteil = 0.05
+wechsel_kupfer = 5000
+# Was dir die Zeit für eine Herstellung wert ist, in Kupfer (0 = nichts). Wird zu den Kosten des Herstellens gezählt.
+herstellzeit_kupfer = 0
+
+[budget]
+# Alle offenen Kaufempfehlungen werden zusammen gegen das Gold aller Charaktere geprüft: Verfügbar ist dieses Gold minus der
+# eisernen Reserve. Die Käufe werden nach Rang bedient (Versorgung vor Berufen vor Handel), bis die Reserve erreicht wäre; der Rest
+# bleibt sichtbar mit dem Grund „Kauf würde eiserne Reserve anbrechen“. Das gilt auch für den Raidvorrat.
+# Eiserne Reserve in Kupfer für alle Charaktere zusammen (500000 = 50 g), 0 = keine. Früher hieß sie freie_reserve_kupfer; eine
+# alte Zeile mit diesem Namen gilt weiter, solange eiserne_reserve_kupfer nicht dasteht.
+eiserne_reserve_kupfer = 0
+# Obergrenzen je Topf in Kupfer, 0 = ohne Obergrenze. Die Versorgung bleibt unbegrenzt, solange hier 0 steht (die Reserve gilt trotzdem).
+versorgung_kupfer = 0
+berufe_kupfer = 0
+
+[vergleich]
+# Vergleichsmärkte (doku/Marktdaten-H1-H9-2026-11-30.md): Preise derselben Items in anderen Auktionshäusern bei Forever AH, nur
+# zum Vergleich auf der Seite Analysen › Marktvergleich. Sie gehen in keine andere Zahl des Tools ein. Nur mit Schalter 2.
+# Der Sammler holt je Markt stündlich einen Warenkorb (eine Anfrage), täglich den fehlenden Verlauf und stündlich die
+# Orderbücher von buch_items. Zum Abschalten false eintragen; ein Neustart ist nicht nötig.
+an = true
+# Märkte: Schlüssel beim Anbieter (house_key), Kennung Region-Ruleset-Haus und ein kurzer Name. Nie das Sammelhaus
+# "All Auction Houses" und nie das eigene Haus; beides wird abgewiesen. Ohne eingetragene Märkte wird nichts geholt. Beispiel:
+#   maerkte = [ { schluessel = 18, kennung = 'eu-2-110', name = 'EU PvP Allianz' } ]
+maerkte = []
+# Der Korb: alle Items aus [quellen] vorrat_items und diese Item-Nummern.
+items_zusatz = []
+# Für diese Items wird zu jedem Marktstand das Orderbuch geholt und dauerhaft behalten.
+buch_items = []
+# Bezugszeitraum der Seite: die ersten so vielen Tage, für die alle Märkte Daten haben.
+referenz_tage = 7
+# So viele Sekunden darf der Vergleich je Runde höchstens dauern; danach wartet der Rest bis zur nächsten Runde.
+sekunden_je_runde = 150
+# Erinnerung: Laufen die Vergleichsmärkte so viele Tage, fragen die Startseite und das Symbol im Infobereich, ob du weiter
+# aufzeichnen willst. Später erinnern: eine größere Zahl eintragen. 0 = nie erinnern.
+erinnern_nach_tagen = 28
+
+[fenster]
+# Symbol im Infobereich von Windows (unten rechts, ggf. unter dem Pfeil „^“), solange der Sammler läuft: zeigt, dass er
+# sammelt und wie viele Märkte; Rechtsklick öffnet ein Menü mit „Sammler beenden“. false = kein Symbol. Wirkt nach einem Neustart.
+tray = true
+# Die Seiten im Browser (http://127.0.0.1:Port, siehe [status]), z. B. für einen zweiten Bildschirm. false = kein Port offen;
+# GROB läuft dann nur im Hintergrund und hält Daten.lua für das Addon frisch (Menü am Symbol: „Daten jetzt schreiben“).
+# Wirkt nach einem Neustart.
+seite = true
+# Womit sich die Seiten öffnen (Klick auf das Symbol, Start.cmd): "programm" = eigenes Fenster „GROB“ ohne Adresszeile,
+# "browser" = Standardbrowser. Fehlt für das eigene Fenster etwas, öffnet GROB Edge ohne Adresszeile oder den Browser.
+art = "programm"
+
+[spiel]
+# Sprache der Texte, die GROB für das Spiel in Daten.lua schreibt (Gründe, Hinweise, Stichworte): "auto" = wie dein WoW-Client
+# (Zeile textLocale in WTF\Config.wtf; Deutsch bei deDE, sonst Englisch), "de" = immer Deutsch, "en" = immer Englisch.
+# Die Seiten im Browser bleiben Deutsch. Wirkt beim nächsten Schreiben von Daten.lua.
+sprache = "auto"
+
+[engine]
+# Wirtschaftsengine (doku/Wirtschaftsengine-Plan-2026-12-01.md): je Einheit (Item oder Warenkette Rohstoff -> Produkt) die beste
+# Aufteilung auf verkaufen, halten, Händler, verarbeiten, Bedarf decken, zukaufen.
+an = true
+# Horizont in Tagen (früher, wenn eine Liste mit Bedarf eine frühere Frist hat).
+horizont_tage = 7
+# Unsicherheitsabschlag auf gehaltene Ware: lambda mal Streuung je Stück bis zum Horizont (Streuung je Tag x Wurzel der Tage,
+# höchstens x 3). Backtest 1.12.2026: "vorsichtig" rechnet mit 1,0, "mutig" mit der Hälfte (0,5).
+lambda = 1.0
+# Risiko: "mutig" rechnet mit halbem lambda und gibt bei dünnen
+# Daten eine kleine, als "unsicher" markierte Empfehlung, wenn der Vorteil klar über Wesentlichkeit und Streuung liegt (Menge:
+# unsicher_anteil der gerechneten). "vorsichtig" = wie im MVP (volles lambda, bei dünnen Daten kein Urteil).
+risiko = "mutig"
+unsicher_anteil = 0.34
+# Umfang: "alles" = jedes Item im Bestand (alle Charaktere, Bank, Post; ohne Gebundenes), jedes Rezept eines eigenen Charakters
+# (Zutaten nehmen oder kaufen, herstellen, verkaufen) und Wetten am Markt; "einheiten" = nur die Einheiten unten (MVP).
+umfang = "alles"
+# Wetten: Zukauf zum Wiederverkauf aus dem Topf Handel. Höchstens so viele gleichzeitig (die besten nach Gewinn je Gold, unsichere
+# zählen halb), Vorauswahl aus so vielen Marktchancen mit mindestens wette_min_absatz Verkäufen je Tag und Orderbuch.
+wetten = 10
+wette_kandidaten = 40
+wette_min_absatz = 3.0
+# Je Wette höchstens dieser Anteil des Topfs Handel, und höchstens dieser Anteil der heute gelisteten Menge des Verkaufsguts (Liquidität).
+wette_anteil_topf = 0.25
+wette_anteil_markt = 0.10
+# Einsatz je Wette höchstens so viel Kupfer (Backtest 1.12.2026: 25 g, solange belegt und simuliert keine 3 Wochen positiv sind).
+wette_max_einsatz_kupfer = 250000
+# Wesentlichkeit: Ein Vorteil unter max(wesentlich_kupfer, wesentlich_anteil x Posten) ist "egal" (keine Zeile im Cockpit).
+# Für Auto-Einheiten (Lager, Ketten, Wetten) gilt wesentlich_kupfer_auto (Backtest 1.12.2026: 1 g, weniger Flattern, mehr Treffer).
+wesentlich_kupfer = 5000
+wesentlich_kupfer_auto = 10000
+wesentlich_anteil = 0.02
+# Hysterese: Eine neue Entscheidung ersetzt die offene erst, wenn sie um mehr als max(Wesentlichkeit, hysterese_sigma x Streuung)
+# vorn liegt oder der Preis den Umschlagpreis der offenen überschreitet.
+hysterese_sigma = 0.5
+# Absatz bis zum Horizont: höchstens dieser Anteil der Verkäufe je Tag (wie [order] anteil_tagesmenge), mal Tage.
+anteil_absatz = 0.10
+# Für Zukäufe (kaufen und weiterverkaufen, Wetten) nur dieser Anteil (Backtest 1.12.2026). Verkäufe je Tag sind dabei höchstens
+# die gelistete Menge und die TSM-Regionsverkäufe je Tag (der Anbieter zählt Umlisten mit).
+anteil_absatz_zukauf = 0.05
+# Einheiten der ersten Stufe: Rezeptnamen (Warenkette) oder Items (i:Nummer), zum Beispiel ['Grilled Squid', 'i:12811'].
+einheiten = []
+# Rezeptbesitzer aus FojjiCore (Name--GUID) -> Charakter (Name-Realm). Ohne Eintrag sucht die Engine selbst (Name und Berufe).
+rezept_besitzer = {}

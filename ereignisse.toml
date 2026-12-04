@@ -1,0 +1,60 @@
+# Ereigniskalender des Handelsassistenten, von Hand gepflegt (Plan 16.1).
+#
+# Jeder Eintrag beginnt mit [[ereignis]]. Der Sammler liest die Datei bei jeder Änderung neu.
+# Er merkt sich, seit wann er einen Eintrag kennt ("bekannt seit"), und hebt frühere Fassungen auf.
+# Das Tool ruft dafür nichts aus dem Internet ab; Quelle und Abrufdatum trägst du selbst ein.
+#
+# Felder:
+#   kennung     kurzer, eindeutiger Name ohne Leerzeichen; nach dem ersten Speichern nicht mehr ändern
+#   art         Raidöffnung, Reset, Raidabend, Schlachtfeld-Wochenende, Patch, Hotfix, wechselnde Abgabe
+#   titel       was passiert
+#   beginn      Datum im Format JJJJ-MM-TT
+#   ende        Datum oder leer
+#   uhrzeit     Uhrzeit oder "offen", wenn die Quelle keine nennt
+#   zeitzone    Zeitzone oder "offen"
+#   markt       Region oder Realm, für die das Ereignis gilt
+#   quelle      Adresse der Quelle oder "Rob"
+#   abgerufen   Datum, an dem die Quelle gelesen wurde
+#   sicherheit  "bestätigt" oder "Vermutung"
+#   betrifft    Beobachtungsgruppen aus beobachtung.toml, falls bekannt
+#   anmerkung   was offen oder nur angenommen ist (Quellenlage; steht im Kalender aufgeklappt unter dem Termin)
+#   kurz        ein einfacher Satz für Laien: was an dem Tag passiert und wie sicher es ist, ohne Quellenlage.
+#               Er steht im Kalender am Info-Zeichen des Termins. Fehlt er, steht dort der Titel.
+#   titel_en, kurz_en   freiwillig: titel und kurz auf Englisch. Das Addon zeigt sie, wenn das Spiel englisch ist
+#               ([spiel] sprache in einstellungen.toml). Fehlen sie, steht dort der deutsche Text.
+
+[[ereignis]]
+kennung = "raidoeffnung-2026-12-09"
+art = "Raidöffnung"
+titel = "Raids öffnen: Barrow Deeps (10 Spieler), Hyjal Summit (20), Onyxia's Lair (40)"
+beginn = "2026-12-09"
+ende = ""
+uhrzeit = "offen"
+zeitzone = "offen"
+markt = "Forever-EU"
+quelle = "https://news.blizzard.com/en-us/article/24303009/"
+abgerufen = "2026-11-29"
+sicherheit = "bestätigt"
+betrifft = ["raid-2026-12-09"]
+anmerkung = "Die Quelle (Blizzards Raid-Übersicht) nennt den 9. Dezember, aber weder Jahr noch Uhrzeit noch Zeitzone. Dass der Termin 2026 und für Europa gilt, ist eine Annahme. Wann der erste Raidabend auf dem eigenen Realm ist, ist nicht bekannt."
+kurz = "Blizzard öffnet an diesem Tag drei Raids: Barrow Deeps, Hyjal Summit und Onyxia's Lair."
+titel_en = "Raids open: Barrow Deeps (10 players), Hyjal Summit (20), Onyxia's Lair (40)"
+kurz_en = "Blizzard opens three raids on this day: Barrow Deeps, Hyjal Summit and Onyxia's Lair."
+
+[[ereignis]]
+kennung = "raidreset-2026-12-16"
+art = "Reset"
+titel = "Erster wöchentlicher Raid-Reset nach der Öffnung (Wochentag vermutet)"
+beginn = "2026-12-16"
+ende = ""
+uhrzeit = "offen"
+zeitzone = "offen"
+markt = "Forever-EU"
+quelle = "https://news.blizzard.com/en-us/article/24303009/"
+abgerufen = "2026-11-29"
+sicherheit = "Vermutung"
+betrifft = ["raid-2026-12-09"]
+anmerkung = "Belegt ist nur: Blizzard plant, alle Raids wöchentlich zurückzusetzen, und nennt das einen Plan. Wochentag und Uhrzeit nennt die Quelle nicht. Der Mittwoch ist eine Annahme aus dem Öffnungstag (der 9.12.2026 ist ein Mittwoch) und aus Community-Seiten, die für Europa den Mittwoch nennen; das ist eine Community-Hypothese. Betroffene Waren: die Verbrauchsgüter und Zutaten der Beobachtungsgruppe, vermutlich mit Nachfrage vor jedem Reset. Ob das so ist, zeigt erst der Vergleich mit der Gruppe K."
+kurz = "Blizzard plant wöchentliche Resets. Wochentag und Uhrzeit sind nicht offiziell bestätigt. Mittwoch ist derzeit eine Community-Hypothese."
+titel_en = "First weekly raid reset after the opening (weekday assumed)"
+kurz_en = "Blizzard plans weekly resets. Weekday and time are not officially confirmed. Wednesday is a community guess for now."

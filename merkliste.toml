@@ -1,0 +1,35 @@
+# Merkliste des Handelsassistenten: deine eigenen Ziele, von Hand gepflegt.
+#
+# Das Tool trägt hier nichts ein. Die Seite "Merkliste" zeigt je Ziel, wie weit du bist und was der Rest heute kostet,
+# soweit das Tool es weiß. Ein Schreibfehler in dieser Datei schadet nicht: Die Seite nennt ihn, und das betroffene Ziel fehlt.
+#
+# Jedes Ziel beginnt mit [[ziel]]. Felder:
+#   kennung   kurzer, eindeutiger Name ohne Leerzeichen, zum Beispiel "titans-flask"
+#   titel     was du erreichen willst
+#   art       "item"  eine Menge eines Items im Lager (aller Charaktere, auch Gebundenes)
+#             "gold"  ein Goldbetrag über alle Charaktere
+#             "ruf"   ein Ruf; den Stand kennt das Tool nicht
+#             "beruf" eine Berufsstufe; den Stand kennt das Tool nicht
+#             "text"  alles andere
+#   item      englischer Itemname, wie er im Spiel steht (nur bei art = "item")
+#   menge     Stückzahl (bei "item" Pflicht) oder Zielwert, zum Beispiel 300 für eine Berufsstufe
+#   gold      Goldziel in Gold (bei "gold" Pflicht), zum Beispiel 1000
+#   bis       Datum im Format JJJJ-MM-TT, wenn es eine Frist gibt
+#   notiz     freier Text
+#
+# Zwei Beispiele. Sie sind auskommentiert und gelten nicht. Zum Benutzen das # am Zeilenanfang entfernen und die Werte anpassen.
+#
+# [[ziel]]
+# kennung = "beispiel-flask"
+# titel = "Vier Flasks für den ersten Raidabend"
+# art = "item"
+# item = "Flask of the Titans"
+# menge = 4
+# bis = "2026-12-09"
+# notiz = "nur ein Beispiel"
+#
+# [[ziel]]
+# kennung = "beispiel-alchemie"
+# titel = "Alchemie auf 300"
+# art = "beruf"
+# menge = 300

@@ -28,7 +28,26 @@ Es lädt und installiert nichts von selbst. Wer das nicht will, schaltet es in d
 ## Stand
 
 GROB ist eine frühe Testfassung für eine kleine Runde. Fehler sind zu erwarten.
-Der Quelltext liegt noch nicht hier; er soll folgen.
+
+## Quelltext
+
+Der Quelltext liegt in diesem Repository:
+
+- `handel` – das Programm für Windows (Python),
+- `addon` – das Addon für das Spiel (Lua),
+- `tests` – die Tests,
+- `bau` – alles, um das Setup zu bauen.
+
+Der Quelltext steht unter der MIT-Lizenz (siehe `LICENSE`).
+
+Einige Tests werden übersprungen. Sie brauchen Testdaten aus dem Spiel und von fremden Diensten, und die sind hier nicht dabei.
+Kommentare verweisen manchmal auf interne Pläne. Diese Pläne sind nicht veröffentlicht.
+
+Die Tests startest du im Hauptordner mit:
+
+```
+python tests\schnell.py --alle
+```
 
 ---
 

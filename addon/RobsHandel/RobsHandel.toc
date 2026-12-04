@@ -1,0 +1,47 @@
+## Interface: 16001
+## Title: GROB
+## Notes: Zeigt am Auktionshaus die Liste des Handelsassistenten, liest Orderbuecher, Gebuehren und Abrechnungen. Kauft, verkauft und bricht nichts selbst ab. /grob
+## Author: Rob
+## Version: 0.38.0
+## SavedVariables: RobsHandelDB
+## OptionalDeps: Titan, RobsHandelDaten
+
+Kern.lua
+Entpacken.lua
+Regel.lua
+Testfaelle.lua
+Scan.lua
+Messung.lua
+Journal.lua
+Bestand.lua
+Berufe.lua
+Buch.lua
+AHAktion.lua
+KaufLage.lua
+ListenEdit.lua
+Leiste.lua
+Tooltip.lua
+GrobSprache.lua
+GrobBausteine.lua
+GrobSymbole.lua
+GildeKern.lua
+GildeFreigabe.lua
+GildeRunden.lua
+GildeTeilen.lua
+GrobKopf.lua
+GrobDuebel.lua
+GrobPreisVerlauf.lua
+Grob.lua
+GrobAH.lua
+GrobProfile.lua
+GrobLager.lua
+GrobVersorgung.lua
+GrobAktivitaeten.lua
+GrobHandeln.lua
+GrobListen.lua
+GrobAnalysen.lua
+GrobProduktion.lua
+GrobMarkt.lua
+GrobKalender.lua
+GrobGilde.lua
+GrobBegruessung.lua

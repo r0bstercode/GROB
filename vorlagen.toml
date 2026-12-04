@@ -1,0 +1,1252 @@
+# Vorlagen für Profile (Profile-Listen-Plan, P1), von Hand gepflegt.
+#
+# Vorlage → Profil → Listen: Eine Vorlage beschreibt, was eine Klasse in einer Rolle verbraucht. Ein Profil ist deine Kopie davon
+# für einen Charakter oder den ganzen Account (mit Hauptaktivität, Abenden je Woche, Reserve, Budget). Aus dem Profil rechnet das
+# Programm die Vorratsliste. Ändert sich eine Vorlage, zeigt jedes Profil darauf "Vorlage geändert – übernehmen?" und rechnet bis zum
+# Übernehmen mit dem alten Stand weiter.
+#
+# Welche Vorlage den Vorrat bestimmt: [versorgung] vorlage in einstellungen.toml (Kennung oder Name). Ist dort nichts eingetragen,
+# gilt die Vorlage des ältesten Profils; ohne Profil die Vorlage zur Klasse des Hauptcharakters ([investition] charakter, sonst der
+# Charakter mit dem meisten Bestand): unter den Vorlagen dieser Klasse die erste geprüfte, sonst die erste in dieser Datei. Passt
+# keine, gibt es keinen Vorrat, bis du eine Vorlage einträgst oder ein Profil anlegst.
+#
+# Felder einer Vorlage:
+#   kennung     kurzer Name ohne Leerzeichen
+#   name        Anzeige
+#   klasse      Klasse wie im Spiel (WARRIOR, MAGE ...), leer = jede
+#   rolle       Tank, Heiler, Schaden oder leer
+#   geprueft    true nur, wenn die Wirkungen im Spiel belegt sind; ungeprüfte Vorlagen geben nie eine gesicherte Empfehlung
+#   plaetze     Buff-Plätze in der Reihenfolge der Anzeige. Ein Item mit einem anderen Platz fällt mit einem Hinweis weg.
+#   katalog     Datei mit Items und Aktivitäten (Aufbau wie versorgung.toml); fehlt das Feld, stehen sie hier:
+#               [vorlage.allgemein], [[vorlage.aktivitaet]] (wie [[profil]] in versorgung.toml) und [[vorlage.item]].
+#
+# Felder eines Items (wie in versorgung.toml): name, id, platz (Buff-Platz), wirkung (Buff-Effekt), dauer_min, ausschluss
+# (Ausschlussgruppe: stapelt nicht), cooldown (Cooldown-Gruppe), nach_tod, im_raid, herkunft, gebunden, beleg, quelle, verbrauch,
+# mindest, ziel, hoechst, dazu geprueft (true/false; fehlt es, gilt beleg = "gemessen" als geprüft).
+
+# Geprüft, aber auf eine Spielweise zugeschnitten (Haupttank, 2 Abende je Woche zu 3 Stunden, 3 Tode je Abend; siehe versorgung.toml).
+[[vorlage]]
+kennung = "krieger-tank"
+name = "Krieger Tank"
+klasse = "WARRIOR"
+rolle = "Tank"
+geprueft = true
+katalog = "versorgung.toml"
+plaetze = ["Flask", "Rüstung/HP", "Stärke", "Angriffskraft", "Beweglichkeit", "Regeneration", "Speise", "Alkohol", "Waffenstein",
+           "Kampftrank", "Schutztrank", "Heilung", "Spezial"]
+
+[[vorlage]]
+kennung = "leer"
+name = "Eigene leere Liste"
+geprueft = true
+plaetze = []
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 0
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 0
+
+# Gegenprobe zum Krieger: ein Magier im Raid. Alle Items gibt es in den Itemdaten von Forever (geprüft am 1.12.2026 gegen die
+# Tabelle item). Wirkungen und Mengen sind NICHT im Spiel belegt: jedes Item steht auf geprueft = false.
+[[vorlage]]
+kennung = "magier-raid"
+name = "Magier Raid"
+klasse = "MAGE"
+rolle = "Schaden"
+geprueft = false
+plaetze = ["Flask", "Zaubermacht", "Intelligenz", "Waffenöl", "Speise", "Manatrank", "Rune"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.item]]
+name = "Flask of Supreme Power"
+id = 13512
+platz = "Flask"
+wirkung = {zaubermacht = 150}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+beleg = "vermutet"
+geprueft = false
+quelle = "Wirkung aus dem Gedächtnis (Classic-Werte), in Forever nicht geprüft"
+verbrauch = {}
+
+[[vorlage.item]]
+name = "Flask of Distilled Wisdom"
+id = 13511
+platz = "Flask"
+wirkung = {mana = 2000}
+dauer_min = 120
+ausschluss = "flask"
+nach_tod = "bleibt"
+beleg = "vermutet"
+geprueft = false
+quelle = "Alternative zu Supreme Power; Wirkung nicht geprüft"
+verbrauch = {raid = 0}
+
+[[vorlage.item]]
+name = "Greater Arcane Elixir"
+id = 13454
+platz = "Zaubermacht"
+wirkung = {zaubermacht = 35}
+dauer_min = 60
+ausschluss = "zaubermacht"
+beleg = "vermutet"
+geprueft = false
+quelle = "Wirkung nicht geprüft"
+verbrauch = {}
+
+[[vorlage.item]]
+name = "Elixir of Frost Power"
+id = 17708
+platz = "Zaubermacht"
+wirkung = {text = "Frostzaubermacht"}
+dauer_min = 30
+beleg = "vermutet"
+geprueft = false
+quelle = "Ob es mit Greater Arcane Elixir stapelt, ist nicht belegt"
+verbrauch = {raid = 0}
+
+[[vorlage.item]]
+name = "Elixir of Greater Intellect"
+id = 9179
+platz = "Intelligenz"
+wirkung = {intelligenz = 25}
+dauer_min = 60
+beleg = "vermutet"
+geprueft = false
+quelle = "Wirkung nicht geprüft"
+verbrauch = {}
+
+[[vorlage.item]]
+name = "Brilliant Wizard Oil"
+id = 20749
+platz = "Waffenöl"
+wirkung = {zaubermacht = 36, krit_prozent = 1}
+dauer_min = 30
+beleg = "vermutet"
+geprueft = false
+quelle = "Wirkung nicht geprüft"
+verbrauch = {raid = 6}
+
+[[vorlage.item]]
+name = "Runn Tum Tuber Surprise"
+id = 18254
+platz = "Speise"
+wirkung = {intelligenz = 10}
+dauer_min = 15
+ausschluss = "well-fed"
+beleg = "vermutet"
+geprueft = false
+quelle = "Wirkung und Dauer nicht geprüft"
+verbrauch = {raid = 12}
+
+[[vorlage.item]]
+name = "Nightfin Soup"
+id = 13931
+platz = "Speise"
+wirkung = {mana5 = 8}
+dauer_min = 10
+ausschluss = "well-fed"
+beleg = "vermutet"
+geprueft = false
+quelle = "Alternative zu Runn Tum; Wirkung nicht geprüft"
+verbrauch = {raid = 0}
+
+[[vorlage.item]]
+name = "Major Mana Potion"
+id = 13444
+platz = "Manatrank"
+wirkung = {text = "Mana sofort"}
+cooldown = "trank"
+beleg = "vermutet"
+geprueft = false
+quelle = "Menge geschätzt"
+verbrauch = {raid = 4}
+
+[[vorlage.item]]
+name = "Demonic Rune"
+id = 12662
+platz = "Rune"
+wirkung = {text = "Mana gegen Leben"}
+cooldown = "rune"
+herkunft = "ah"
+beleg = "vermutet"
+geprueft = false
+quelle = "Menge geschätzt"
+verbrauch = {raid = 3}
+
+# ===========================================================================================================================
+# Vorlagen aus Paketen (Consumable-Advisor-Plan, CA3), eine je Klasse und Spezialisierung (Druide Feral als Katze und Bär).
+# Die Items kommen aus den Paketen in verbrauchsgueter.toml ([[paket]]); fehlt plaetze, gelten die Plätze der Pakete.
+# Nichts davon ist im Spiel belegt: geprueft = false. Übersicht und offene Punkte: doku/Consumable-Advisor-Vorlagen-2026-12-01.md.
+# Aktivitäten: Raid (Abend, Hauptaktivität), Dungeon (je Run), Farmen (je Stunde); Einheiten je Woche vorsichtig 2 / 3 / 4.
+# ===========================================================================================================================
+
+[[vorlage]]
+kennung = "krieger-waffen"
+name = "Krieger Waffen"
+klasse = "WARRIOR"
+spezialisierung = "Arms"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-staerke"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Zwei Waffen: der Waffenstein wird je Hand gebraucht; die Menge ist für eine Waffe gerechnet (offen).
+[[vorlage]]
+kennung = "krieger-furor"
+name = "Krieger Furor"
+klasse = "WARRIOR"
+spezialisierung = "Fury"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-staerke"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Gegenstück zur geprüften Vorlage krieger-tank, aber aus Paketen; krieger-tank bleibt unverändert.
+[[vorlage]]
+kennung = "krieger-schutz-pakete"
+name = "Krieger Schutz (Pakete)"
+klasse = "WARRIOR"
+spezialisierung = "Protection"
+rolle = "Tank"
+geprueft = false
+pakete = ["tank-physisch"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "paladin-heilig"
+name = "Paladin Heilig"
+klasse = "PALADIN"
+spezialisierung = "Holy"
+rolle = "Heiler"
+geprueft = false
+pakete = ["heiler"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "paladin-schutz"
+name = "Paladin Schutz"
+klasse = "PALADIN"
+spezialisierung = "Protection"
+rolle = "Tank"
+geprueft = false
+pakete = ["tank-magisch"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "paladin-vergelter"
+name = "Paladin Vergelter"
+klasse = "PALADIN"
+spezialisierung = "Retribution"
+rolle = "Schaden"
+geprueft = false
+pakete = ["hybrid", "magie-heilig"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Tierfutter fehlt in den Daten (offen).
+[[vorlage]]
+kennung = "jaeger-tierherrschaft"
+name = "Jäger Tierherrschaft"
+klasse = "HUNTER"
+spezialisierung = "Beast Mastery"
+rolle = "Schaden"
+geprueft = false
+pakete = ["fernkampf"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "jaeger-treffsicherheit"
+name = "Jäger Treffsicherheit"
+klasse = "HUNTER"
+spezialisierung = "Marksmanship"
+rolle = "Schaden"
+geprueft = false
+pakete = ["fernkampf"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "jaeger-ueberleben"
+name = "Jäger Überleben"
+klasse = "HUNTER"
+spezialisierung = "Survival"
+rolle = "Schaden"
+geprueft = false
+pakete = ["fernkampf"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Gifte fehlen in den Daten (offen).
+[[vorlage]]
+kennung = "schurke-meucheln"
+name = "Schurke Meucheln"
+klasse = "ROGUE"
+spezialisierung = "Assassination"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-beweglichkeit"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Gifte fehlen in den Daten (offen).
+[[vorlage]]
+kennung = "schurke-kampf"
+name = "Schurke Kampf"
+klasse = "ROGUE"
+spezialisierung = "Combat"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-beweglichkeit"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Gifte fehlen in den Daten (offen).
+[[vorlage]]
+kennung = "schurke-taeuschung"
+name = "Schurke Täuschung"
+klasse = "ROGUE"
+spezialisierung = "Subtlety"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-beweglichkeit"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Vorläufiges Profil (Method hat noch keinen eigenen Leitfaden).
+[[vorlage]]
+kennung = "priester-disziplin"
+name = "Priester Disziplin"
+klasse = "PRIEST"
+spezialisierung = "Discipline"
+rolle = "Heiler"
+geprueft = false
+pakete = ["heiler"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "priester-heilig"
+name = "Priester Heilig"
+klasse = "PRIEST"
+spezialisierung = "Holy"
+rolle = "Heiler"
+geprueft = false
+pakete = ["heiler"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "priester-schatten"
+name = "Priester Schatten"
+klasse = "PRIEST"
+spezialisierung = "Shadow"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-schatten"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "schamane-elementar"
+name = "Schamane Elementar"
+klasse = "SHAMAN"
+spezialisierung = "Elemental"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-natur"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Eigene Waffenzauber des Schamanen gehen Steinen und Ölen vor (offen).
+[[vorlage]]
+kennung = "schamane-verstaerkung"
+name = "Schamane Verstärkung"
+klasse = "SHAMAN"
+spezialisierung = "Enhancement"
+rolle = "Schaden"
+geprueft = false
+pakete = ["hybrid"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "schamane-wiederherstellung"
+name = "Schamane Wiederherstellung"
+klasse = "SHAMAN"
+spezialisierung = "Restoration"
+rolle = "Heiler"
+geprueft = false
+pakete = ["heiler"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "magier-arkan"
+name = "Magier Arkan"
+klasse = "MAGE"
+spezialisierung = "Arcane"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "magier-feuer"
+name = "Magier Feuer"
+klasse = "MAGE"
+spezialisierung = "Fire"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-feuer"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "magier-frost"
+name = "Magier Frost"
+klasse = "MAGE"
+spezialisierung = "Frost"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-frost"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "hexer-gebrechen"
+name = "Hexer Gebrechen"
+klasse = "WARLOCK"
+spezialisierung = "Affliction"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-schatten"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "hexer-daemonologie"
+name = "Hexer Dämonologie"
+klasse = "WARLOCK"
+spezialisierung = "Demonology"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-schatten"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Schatten steht vor Feuer; ein Feuer-Build wählt Fire Power.
+[[vorlage]]
+kennung = "hexer-zerstoerung"
+name = "Hexer Zerstörung"
+klasse = "WARLOCK"
+spezialisierung = "Destruction"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-schatten", "magie-feuer"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "druide-gleichgewicht"
+name = "Druide Gleichgewicht"
+klasse = "DRUID"
+spezialisierung = "Balance"
+rolle = "Schaden"
+geprueft = false
+pakete = ["magie", "magie-natur"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Ob Waffensteine in Tiergestalt wirken, ist offen.
+[[vorlage]]
+kennung = "druide-katze"
+name = "Druide Katze"
+klasse = "DRUID"
+spezialisierung = "Feral (Katze)"
+rolle = "Schaden"
+geprueft = false
+pakete = ["nahkampf-beweglichkeit"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+# Ob Waffensteine in Tiergestalt wirken, ist offen.
+[[vorlage]]
+kennung = "druide-baer"
+name = "Druide Bär"
+klasse = "DRUID"
+spezialisierung = "Feral (Bär)"
+rolle = "Tank"
+geprueft = false
+pakete = ["tank-physisch"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 2
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4
+
+[[vorlage]]
+kennung = "druide-wiederherstellung"
+name = "Druide Wiederherstellung"
+klasse = "DRUID"
+spezialisierung = "Restoration"
+rolle = "Heiler"
+geprueft = false
+pakete = ["heiler"]
+
+[vorlage.allgemein]
+stunden_je_abend = 3
+tode_je_abend = 1
+mindest_wochen = 1
+ziel_wochen = 2
+hoechst_wochen = 4
+
+[[vorlage.aktivitaet]]
+kennung = "raid"
+name = "Raid"
+rang = 1
+einheit = "Abend"
+einheiten_je_woche = 2
+
+[[vorlage.aktivitaet]]
+kennung = "dungeon"
+name = "Dungeon"
+rang = 2
+einheit = "Run"
+einheiten_je_woche = 3
+
+[[vorlage.aktivitaet]]
+kennung = "farmen"
+name = "Farmen"
+rang = 3
+einheit = "Stunde"
+einheiten_je_woche = 4

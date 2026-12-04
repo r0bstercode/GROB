@@ -1,0 +1,819 @@
+# Der eine Symbolsatz (S13, doku\Gedanken-Oberflaeche-Berufslisten-2026-12-03.md Abschnitt 6i; Regeln: doku\Gestaltung-Regeln.md
+# Abschnitt "Symbolsatz"), von Hand gepflegt. Seite und Spiel lesen beide nur diese Liste:
+#   Seite  handel\symbole.py: symbol(begriff, groesse) -> HTML (Bild aus daten\icons wie die Item-Bilder, oder Zeichen in Farbe)
+#   Spiel  addon\RobsHandel\GrobSymbole.lua, ERZEUGT aus dieser Datei: python -m handel.symbole schreiben
+#          GB.Sym(begriff, groesse) -> "|T...|t" oder gefaerbtes Zeichen, GB.SymPfad(begriff) -> Texturpfad
+# Nach jeder Aenderung hier: "python -m handel.symbole schreiben" (ein Test prueft, dass die Lua-Datei passt),
+# dann "python -m handel.symbole pruefen" (sucht jeden Pfad in den lokalen Spieldaten) und "python -m handel.symbole bilder"
+# (legt die Bilder fuer die Seite nach daten\icons).
+#
+# Entscheidung O7 (Rob, 03.12.2026, "gemischt ist gut"): Spiel-Icons fuer alles, was es im Spiel gibt (Muenzen, Berufe,
+# Taetigkeiten, Instanzen, Items); schlichte Zeichen fuer Menue, Aktionen und Zustaende, damit die Itemliste ruhig bleibt.
+# "Schlicht" heisst hier: ein Zeichen aus dem sicheren Vorrat der Spielschrift (tests\test_schriftzeichen_addon.py, SICHER) oder
+# eine kleine, flache Textur des Clients ohne Rahmen (Gespraechs-, Knopf-, Minikarten- und Bereitschaftszeichen).
+#
+# Ein Eintrag [begriff]:
+#   art       "spiel" (Spiel-Icon) oder "schlicht"
+#   pfad      Texturpfad im Client, mit doppeltem Rueckstrich wie in Lua ("Interface\\Icons\\Trade_Alchemy")
+#   datei     Dateinummer derselben Textur (so heissen die Bilder in daten\icons; Item-Icons stehen in der DB als item.texture)
+#   rand      true: Spiel-Icon mit eingebautem Rahmen, wird beim Zeigen beschnitten (5..59 von 64, wie GB.SYM_ALT)
+#   versatz   [x, y] in Pixeln im Text (nur Muenzen: [2, 0] wie RH.Geld)
+#   zeichen   statt einer Textur ein Zeichen; nur aus dem sicheren Vorrat
+#   farbe     Farbe aus doku\Gestaltung-Regeln.md Abschnitt 1: gruen gelb rot leise blau text gold (Zeichen in dieser Farbe;
+#             bei Texturen die Farbe des Wortes daneben)
+#   text      Ersatz in reinem ASCII fuer Chat und Eingabefelder (dort keine Texturen)
+#   wie       "anderer_begriff": dieselbe Sache, dasselbe Symbol (Felder hier ueberschreiben nur, was dasteht)
+#   wort      das deutsche Wort dazu (Kurzinfo auf der Seite)
+#   beleg     gemessen    Pfad in den Spieldaten gefunden (Namens-Hash der Root-Tabelle, Build 71139), die Nummer passt, das Bild
+#                         aus den Spieldaten gelesen und angesehen (03.12.2026)
+#             nachgelesen Zeichen aus dem sicheren Vorrat (im Spiel nachweislich dargestellt, siehe Test)
+#             vermutet    nicht belegt: Zuordnung, Darstellung im Text oder das Bild selbst; steht im hinweis
+#   hinweis   warum dieses Symbol, was offen ist
+#
+# Im Spiel ist keines dieser Symbole als Text-Baustein angesehen (03.12.2026). Was dort zu pruefen ist: siehe hinweis "im Spiel".
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Geld (Spiel). Dieselben Bilder wie die Geldregel: RH.Geld in Kern.lua ("|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t") und
+# auf der Seite seiten.STIL .mz.g/.s/.c (/icon/237618.png ...). Ein Symbol allein ist hier eindeutig.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[geld_gold]
+art = "spiel"
+pfad = "Interface\\MoneyFrame\\UI-GoldIcon"
+datei = 237618
+versatz = [2, 0]
+text = "g"
+wort = "Gold"
+beleg = "gemessen"
+
+[geld_silber]
+art = "spiel"
+pfad = "Interface\\MoneyFrame\\UI-SilverIcon"
+datei = 237620
+versatz = [2, 0]
+text = "s"
+wort = "Silber"
+beleg = "gemessen"
+
+[geld_kupfer]
+art = "spiel"
+pfad = "Interface\\MoneyFrame\\UI-CopperIcon"
+datei = 237617
+versatz = [2, 0]
+text = "c"
+wort = "Kupfer"
+beleg = "gemessen"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Berufe (Spiel), auch Sammel- und Nebenberufe. Schluessel wie handel\auswertung\berufleveln.BERUF_WORT und handel\icons.BERUFE
+# ("first aid"/"first-aid" -> first_aid). Die Bilder sind die des Berufsfensters (handel\icons.BERUFE, 30.11.2026 angesehen).
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[beruf_alchemy]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Alchemy"
+datei = 136240
+rand = true
+wort = "Alchemie"
+beleg = "gemessen"
+
+[beruf_blacksmithing]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_BlackSmithing"
+datei = 136241
+rand = true
+wort = "Schmiedekunst"
+beleg = "gemessen"
+
+[beruf_engineering]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Engineering"
+datei = 136243
+rand = true
+wort = "Ingenieurskunst"
+beleg = "gemessen"
+
+[beruf_enchanting]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Engraving"
+datei = 136244
+rand = true
+wort = "Verzauberkunst"
+beleg = "gemessen"
+
+[beruf_fishing]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Fishing"
+datei = 136245
+rand = true
+wort = "Angeln"
+beleg = "gemessen"
+
+[beruf_herbalism]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Herbalism"
+datei = 136246
+rand = true
+wort = "Kräuterkunde"
+beleg = "gemessen"
+
+[beruf_leatherworking]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_LeatherWorking"
+datei = 136247
+rand = true
+wort = "Lederverarbeitung"
+beleg = "gemessen"
+
+[beruf_mining]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Mining"
+datei = 136248
+rand = true
+wort = "Bergbau"
+beleg = "gemessen"
+
+[beruf_tailoring]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_Tailoring"
+datei = 136249
+rand = true
+wort = "Schneiderei"
+beleg = "gemessen"
+
+[beruf_cooking]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Food_15"
+datei = 133971
+rand = true
+wort = "Kochen"
+beleg = "gemessen"
+
+[beruf_first_aid]
+art = "spiel"
+pfad = "Interface\\Icons\\Spell_Holy_SealOfSacrifice"
+datei = 135966
+rand = true
+wort = "Erste Hilfe"
+beleg = "gemessen"
+
+[beruf_skinning]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01"
+datei = 134366
+rand = true
+wort = "Kürschnerei"
+beleg = "gemessen"
+
+[beruf_poisons]
+art = "spiel"
+pfad = "Interface\\Icons\\Trade_BrewPoison"
+datei = 136242
+rand = true
+wort = "Gifte"
+beleg = "gemessen"
+hinweis = "Fertigkeit 40 in Berufe.lua (LINIEN); die Seite kennt sie bisher nicht als Beruf."
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Taetigkeiten (Spiel). Schluessel aus handel\auswertung\rundenhistorie.ARTEN und journal.PAUSE (angeln, bergbau, dungeon),
+# dazu die Taetigkeiten aus dem Plan (Kraeuter, Leder, Raid, AH, Herstellen, Haendler, Farmen). Was ein Beruf ist, nimmt
+# dessen Bild.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[taetigkeit_angeln]
+wie = "beruf_fishing"
+wort = "Angeln"
+
+[taetigkeit_bergbau]
+wie = "beruf_mining"
+wort = "Bergbau"
+
+[taetigkeit_kraeuter]
+wie = "beruf_herbalism"
+wort = "Kräuter"
+
+[taetigkeit_leder]
+wie = "beruf_skinning"
+wort = "Leder"
+
+[taetigkeit_dungeon]
+wie = "instanz_dungeon"
+wort = "Dungeon"
+hinweis = "Bisher setzte die Seite die Truhe INV_Misc_EngGizmos_18 (133876) vor 'Dungeon'; jetzt das Dungeon-Bild der Gruppensuche."
+
+[taetigkeit_raid]
+wie = "instanz_raid"
+wort = "Raid"
+hinweis = "Bisher setzte die Seite die Zielmarke Ability_Hunter_SniperShot (132212) vor 'Raid'; jetzt das Raid-Bild der Gruppensuche."
+
+[taetigkeit_ah]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Coin_02"
+datei = 133785
+rand = true
+wort = "Auktionshaus"
+beleg = "gemessen"
+hinweis = "Bisher das Symbol des Bereichs 'Am AH' im eingeklappten Menue (Grob.lua SYMBOLE.am_ah)."
+
+[taetigkeit_herstellen]
+wie = "beruf_blacksmithing"
+wort = "Herstellen"
+hinweis = "Wie bisher auf der Seite (seiten._wort_symbole: Herstellen = Schmiedekunst)."
+
+[taetigkeit_haendler]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Bag_10"
+datei = 133639
+rand = true
+wort = "Händler"
+beleg = "gemessen"
+
+[taetigkeit_fund]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Box_01"
+datei = 132594
+rand = true
+wort = "Fund"
+beleg = "vermutet"
+hinweis = "Fund / Drop (Beute, etwa die Marke 'Großer Drop' im Zeitstrahl). Geraten: eine Kiste; Pfad und Nummer in den Spieldaten gefunden (Build 71139), Bild nicht angesehen."
+
+[taetigkeit_draussen]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Map_01"
+datei = 134269
+rand = true
+wort = "draußen"
+beleg = "vermutet"
+hinweis = "Versorgung › Verbrauch: draussen (ausserhalb von Dungeon und Raid). Geraten: eine Karte; Pfad und Nummer in den Spieldaten gefunden (Build 71139), Bild nicht angesehen."
+
+[taetigkeit_quest]
+art = "spiel"
+pfad = "Interface\\GossipFrame\\AvailableQuestIcon"
+datei = 132049
+wort = "Quest"
+beleg = "vermutet"
+hinweis = "Versorgung/Vorrat: Herkunft Quest. Das gelbe Ausrufezeichen des Gespraechsfensters (Quest verfuegbar); Pfad und Nummer in den Spieldaten gefunden (Build 71139), Bild nicht angesehen."
+
+[taetigkeit_farmen]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Pick_02"
+datei = 134708
+rand = true
+wort = "Farmen"
+beleg = "gemessen"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Instanzen (Spiel). Schluessel = kennung aus instanzen.toml. Die Bilder der Gruppensuche (Interface\LFGFrame\LFGIcon-*) sind
+# Landschaftsbilder ohne Rahmen. instanz_dungeon und instanz_raid sind die allgemeinen Bilder (auch fuer die Taetigkeiten).
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[instanz_dungeon]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-Dungeon"
+datei = 136334
+wort = "Dungeon"
+beleg = "gemessen"
+
+[instanz_raid]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-Raid"
+datei = 136351
+wort = "Raid"
+beleg = "gemessen"
+
+[instanz_onyxia]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-OnyxiaEncounter"
+datei = 329121
+wort = "Onyxia's Lair"
+beleg = "gemessen"
+
+[instanz_hyjal-summit]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-HyjalPast"
+datei = 136341
+wort = "Hyjal Summit"
+beleg = "vermutet"
+hinweis = "Das Bild gibt es (Hyjal der Hoehlen der Zeit, Baeume am Weltenbaum). Ob die Forever-Fassung des Raids dazu passt, ist nicht gesehen."
+
+[instanz_barrow-deeps]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-Raid"
+datei = 136351
+wort = "Barrow Deeps"
+beleg = "vermutet"
+hinweis = "Kein eigenes Bild gefunden (LFGIcon-BarrowDeeps gibt es nicht); bis dahin das allgemeine Raid-Bild."
+
+[instanz_mount-hyjal]
+art = "spiel"
+pfad = "Interface\\Icons\\Achievement_Zone_Mount Hyjal"
+datei = 409547
+rand = true
+wort = "Mount Hyjal"
+beleg = "vermutet"
+hinweis = "Bild gefunden und angesehen; der Pfad hat ein Leerzeichen, deshalb nimmt das Spiel die Dateinummer. Im Spiel nicht gesehen."
+
+[instanz_scholomance]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-Scholomance"
+datei = 136355
+wort = "Scholomance"
+beleg = "gemessen"
+
+[instanz_stratholme]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-Stratholme"
+datei = 136359
+wort = "Stratholme"
+beleg = "gemessen"
+
+[instanz_brd]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-BlackrockDepths"
+datei = 136326
+wort = "Blackrock Depths"
+beleg = "gemessen"
+
+[instanz_lbrs]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-BlackrockSpire"
+datei = 136327
+wort = "Lower Blackrock Spire"
+beleg = "gemessen"
+
+[instanz_ubrs]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-UpperBlackrockSpire"
+datei = 1042065
+wort = "Upper Blackrock Spire"
+beleg = "gemessen"
+
+[instanz_dire-maul]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-DireMaul"
+datei = 136333
+wort = "Dire Maul"
+beleg = "gemessen"
+
+# Welle 4 (03.12.2026): Instanzen aus den Runden, die instanzen.toml noch nicht kennt. Schluessel nach demselben Muster wie die
+# kennung dort (klein, Bindestrich); traegt jemand sie in instanzen.toml ein, muss die kennung genau so heissen. Pfade in den
+# Spieldaten gesucht (Namens-Hash der Root-Tabelle, Build 71139), Bilder nicht angesehen.
+
+[instanz_sunken-temple]
+art = "spiel"
+pfad = "Interface\\LFGFrame\\LFGIcon-SunkenTemple"
+datei = 136360
+wort = "Sunken Temple"
+beleg = "vermutet"
+hinweis = "Bild der Gruppensuche fuer den Tempel von Atal'Hakkar; Pfad und Nummer in den Spieldaten gefunden, Bild nicht angesehen."
+
+[instanz_ruins-of-lordaeron]
+art = "spiel"
+pfad = "Interface\\Icons\\Spell_Arcane_TeleportUnderCity"
+datei = 135766
+rand = true
+wort = "Ruins of Lordaeron"
+beleg = "vermutet"
+hinweis = "Geraten: ein eigenes Bild gibt es nicht (LFGIcon-Undercity fehlt); das Teleport-Bild nach Undercity, der Stadt unter den Ruinen. Pfad und Nummer gefunden, Bild nicht angesehen."
+
+[instanz_krol-dok-stronghold]
+wie = "instanz_dungeon"
+wort = "Krol'dok Stronghold"
+beleg = "vermutet"
+hinweis = "Geraten: kein eigenes Bild bekannt; bis dahin das allgemeine Dungeon-Bild."
+
+[instanz_shapers-terrace]
+wie = "instanz_dungeon"
+wort = "The Shaper's Terrace"
+beleg = "vermutet"
+hinweis = "Geraten: kein eigenes Bild bekannt; bis dahin das allgemeine Dungeon-Bild (ob Dungeon oder Raid, ist nicht belegt)."
+
+[instanz_blackmaw-hold]
+wie = "instanz_dungeon"
+wort = "Blackmaw Hold"
+beleg = "vermutet"
+hinweis = "Geraten: kein eigenes Bild bekannt; bis dahin das allgemeine Dungeon-Bild."
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Menue (schlicht). Schluessel wie Grob.lua BEREICHE und handel\fenster\seiten.BEREICHE. Am AH eingeklappt stehen nur
+# bereich_am_ah (wo man ist) und menue_auf (S11). Kleine flache Zeichen des Clients statt der bunten Item-Icons von bisher
+# (Grob.lua SYMBOLE). Alle: im Spiel als Menuebild und in 16 px auf der Seite nicht angesehen.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[bereich_am_ah]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\AuctioneerGossipIcon"
+datei = 528409
+wort = "Am AH"
+beleg = "gemessen"
+hinweis = "Muenzstapel des Auktionators im Gespraechsfenster."
+
+[bereich_ah]
+wie = "bereich_am_ah"
+
+[menue_auf]
+art = "schlicht"
+pfad = "Interface\\ChatFrame\\ChatFrameExpandArrow"
+datei = 130940
+wort = "Menü aufklappen"
+text = ">"
+beleg = "gemessen"
+hinweis = "Gelbes Dreieck nach rechts (Aufklapp-Pfeil des Chatfensters)."
+
+[bereich_uebersicht]
+art = "schlicht"
+pfad = "Interface\\Buttons\\UI-HomeButton"
+datei = 851902
+wort = "Übersicht"
+beleg = "gemessen"
+
+[bereich_handeln]
+art = "schlicht"
+pfad = "Interface\\Buttons\\UI-RefreshButton"
+datei = 851904
+wort = "Handeln"
+beleg = "vermutet"
+hinweis = "Kreispfeil (kaufen und verkaufen); ob Rob das als 'Handeln' liest, ist offen."
+
+[bereich_lager]
+art = "schlicht"
+pfad = "Interface\\Minimap\\Tracking\\Banker"
+datei = 136453
+wort = "Lager"
+beleg = "gemessen"
+hinweis = "Beutel (Bankier-Zeichen der Minikarte)."
+
+[bereich_versorgung]
+art = "schlicht"
+pfad = "Interface\\Minimap\\Tracking\\Food"
+datei = 136457
+wort = "Versorgung"
+beleg = "gemessen"
+hinweis = "Brot und Milch (Essen-Zeichen der Minikarte)."
+
+[bereich_listen]
+art = "schlicht"
+pfad = "Interface\\Buttons\\UI-GuildButton-PublicNote-Up"
+datei = 130781
+wort = "Listen"
+beleg = "gemessen"
+
+[bereich_produktion]
+art = "schlicht"
+pfad = "Interface\\Minimap\\Tracking\\Repair"
+datei = 136465
+wort = "Produktion"
+beleg = "gemessen"
+hinweis = "Amboss (Reparatur-Zeichen der Minikarte)."
+
+[bereich_markt]
+art = "schlicht"
+pfad = "Interface\\Common\\UI-Searchbox-Icon"
+datei = 374210
+wort = "Markt"
+beleg = "gemessen"
+hinweis = "Lupe des Suchfelds (steht schon im Suchfeld von GrobAH.lua)."
+
+[bereich_kalender]
+art = "schlicht"
+pfad = "Interface\\Common\\mini-hourglass"
+datei = 654232
+wort = "Kalender"
+beleg = "gemessen"
+
+[bereich_aktivitaeten]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\TaxiGossipIcon"
+datei = 132057
+wort = "Aktivitäten"
+beleg = "gemessen"
+hinweis = "Stiefel (unterwegs sein)."
+
+[bereich_analysen]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\TrainerGossipIcon"
+datei = 132058
+wort = "Analysen"
+beleg = "vermutet"
+hinweis = "Buch; die Zuordnung Buch = Analysen ist nur ein Vorschlag."
+
+[bereich_gilde]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\TabardGossipIcon"
+datei = 132056
+wort = "Gilde"
+beleg = "gemessen"
+
+[bereich_system]
+art = "schlicht"
+pfad = "Interface\\Buttons\\UI-OptionsButton"
+datei = 851903
+wort = "System"
+beleg = "gemessen"
+hinweis = "Gelbes Zahnrad."
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Aktionen (schlicht). Schluessel aus handel\auswertung\empfehlungen.AKTIONEN, handel\fenster\karten.AKTION_NAME und den
+# Aktionswoertern GB.Aktion (GrobBausteine.lua, aktion_*). Dieselbe Sache, dasselbe Symbol: "Im AH suchen" ist die Lupe des
+# Markts, "Zur Kaufliste" die Notiz der Listen, Herstellen der Amboss der Produktion.
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[aktion_kaufen]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\BankerGossipIcon"
+datei = 132050
+wort = "Kaufen"
+beleg = "gemessen"
+hinweis = "Beutel mit Muenze."
+
+[aktion_einstellen]
+art = "schlicht"
+zeichen = "›"
+farbe = "text"
+text = ">"
+wort = "Einstellen"
+beleg = "nachgelesen"
+
+[aktion_verkaufen]
+wie = "aktion_einstellen"
+wort = "Verkaufen"
+
+[aktion_ah]
+wie = "aktion_einstellen"
+wort = "Am AH einstellen"
+
+[aktion_herstellen]
+wie = "bereich_produktion"
+wort = "Herstellen"
+
+[aktion_behalten]
+art = "schlicht"
+pfad = "Interface\\Buttons\\LockButton-Locked-Up"
+datei = 525906
+wort = "Behalten"
+beleg = "gemessen"
+hinweis = "Schloss."
+
+[aktion_halten]
+wie = "aktion_behalten"
+wort = "Halten"
+
+[aktion_sammeln]
+wie = "aktion_behalten"
+wort = "Sammeln oder Händler"
+
+[aktion_haendler]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\VendorGossipIcon"
+datei = 132060
+wort = "Zum Händler"
+beleg = "gemessen"
+hinweis = "Beutel des Haendlers im Gespraechsfenster."
+
+[aktion_haendler_oder_behalten]
+wie = "aktion_haendler"
+wort = "Händler oder behalten"
+
+[aktion_farmen]
+art = "schlicht"
+pfad = "Interface\\Cursor\\Mine"
+datei = 131025
+wort = "Farmen"
+beleg = "vermutet"
+hinweis = "Spitzhacke des Mauszeigers; das Bild hat links oben eine kleine Zeigerspitze. Im Spiel ansehen, ob das stoert."
+
+[aktion_pruefen]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\ActiveQuestIcon"
+datei = 132048
+wort = "Prüfen"
+text = "?"
+beleg = "gemessen"
+hinweis = "Gelbes Fragezeichen."
+
+[aktion_ah_pruefen]
+wie = "aktion_pruefen"
+wort = "Erst am AH prüfen"
+
+[aktion_verarbeiten]
+art = "schlicht"
+zeichen = "*"
+farbe = "text"
+text = "*"
+wort = "Verarbeiten"
+beleg = "nachgelesen"
+
+[aktion_im_ah_suchen]
+wie = "bereich_markt"
+wort = "Im AH suchen"
+
+[aktion_liste_scannen]
+wie = "bereich_markt"
+wort = "Liste scannen"
+
+[aktion_beobachten]
+wie = "bereich_markt"
+wort = "Beobachten"
+beleg = "vermutet"
+hinweis = "Listen: Weg 'Beobachten' (Wunschliste). Geraten: dieselbe Lupe wie der Markt; im Spiel und auf der Seite nicht angesehen."
+
+[aktion_herstellen_lassen]
+art = "schlicht"
+pfad = "Interface\\GossipFrame\\GossipGossipIcon"
+datei = 132053
+wort = "Herstellen lassen"
+beleg = "vermutet"
+hinweis = "Produktion: Weg 'Herstellen lassen'. Geraten: die Sprechblase des Gespraechsfensters (jemanden fragen); Pfad und Nummer in den Spieldaten gefunden (Build 71139), Bild nicht angesehen."
+
+[aktion_preisverlauf]
+art = "schlicht"
+zeichen = "~"
+farbe = "blau"
+text = "~"
+wort = "Preisverlauf"
+beleg = "nachgelesen"
+hinweis = "Welle. Achtung: '~' steht im Text auch fuer 'ungefaehr'; deshalb nie ohne das Wort."
+
+[aktion_limit_aendern]
+art = "schlicht"
+zeichen = "±"
+farbe = "text"
+text = "+/-"
+wort = "Limit ändern"
+beleg = "nachgelesen"
+
+[aktion_zur_kaufliste]
+wie = "bereich_listen"
+wort = "Zur Kaufliste"
+
+[aktion_zurueck]
+art = "schlicht"
+zeichen = "‹"
+farbe = "text"
+text = "<"
+wort = "Zurück"
+beleg = "nachgelesen"
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Zustaende (schlicht). Schluessel aus GrobBausteine.lua GB.STATUS (ok, nein, warten, alt, fehlt, live, abgleich, teil) und
+# handel\fenster\seiten.ZUSTAND, dazu die aus dem Plan (warnung, fehler, unterwegs, post, zurueckgestellt). ok, nein und alt
+# sind dieselben Texturen wie GB.SYM_OK, GB.SYM_NEIN und GB.SYM_ALT (Test).
+# ---------------------------------------------------------------------------------------------------------------------------
+
+[zustand_ok]
+art = "schlicht"
+pfad = "Interface\\RaidFrame\\ReadyCheck-Ready"
+datei = 136814
+farbe = "gruen"
+text = "+"
+wort = "in Ordnung"
+beleg = "gemessen"
+
+[zustand_fehler]
+art = "schlicht"
+pfad = "Interface\\RaidFrame\\ReadyCheck-NotReady"
+datei = 136813
+farbe = "rot"
+text = "x"
+wort = "Fehler"
+beleg = "gemessen"
+
+[zustand_nein]
+wie = "zustand_fehler"
+wort = "über Limit"
+
+[zustand_warnung]
+art = "schlicht"
+pfad = "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew"
+datei = 357854
+farbe = "gelb"
+text = "!"
+wort = "Achtung"
+beleg = "gemessen"
+hinweis = "Gelbes Warndreieck."
+
+[zustand_warten]
+art = "schlicht"
+pfad = "Interface\\RaidFrame\\ReadyCheck-Waiting"
+datei = 136815
+farbe = "gelb"
+text = "?"
+wort = "zurückgestellt"
+beleg = "gemessen"
+hinweis = "Dieselbe Textur wie GB.STATUS.warten."
+
+[zustand_zurueckgestellt]
+wie = "zustand_warten"
+
+[zustand_abgleich]
+wie = "zustand_warten"
+wort = "wartet auf Abgleich"
+
+[zustand_alt]
+art = "schlicht"
+pfad = "Interface\\Icons\\INV_Misc_PocketWatch_01"
+datei = 134376
+rand = true
+farbe = "gelb"
+text = "~"
+wort = "alt"
+beleg = "gemessen"
+hinweis = "Taschenuhr ohne Rand wie GB.SYM_ALT; ein Spiel-Icon, aber klein und schon im Gebrauch."
+
+[zustand_scan_alt]
+wie = "zustand_alt"
+wort = "Scan alt"
+
+[zustand_pruefen]
+wie = "zustand_alt"
+wort = "Preis prüfen"
+hinweis = "Die Seite zeigt hier bisher eine Uhr (◷); dieselbe Sache wie 'alt'."
+
+[zustand_unterwegs]
+art = "schlicht"
+pfad = "Interface\\Minimap\\Tracking\\FlightMaster"
+datei = 136456
+farbe = "blau"
+text = ">"
+wort = "unterwegs"
+beleg = "gemessen"
+hinweis = "Gefluegelter Stiefel (Flugmeister-Zeichen der Minikarte)."
+
+[zustand_post]
+art = "schlicht"
+pfad = "Interface\\Minimap\\Tracking\\Mailbox"
+datei = 136459
+farbe = "blau"
+text = "@"
+wort = "in der Post"
+beleg = "gemessen"
+
+[zustand_in_post]
+wie = "zustand_post"
+
+[zustand_fehlt]
+art = "schlicht"
+zeichen = "–"
+farbe = "leise"
+text = "-"
+wort = "keine Daten"
+beleg = "nachgelesen"
+
+[zustand_live]
+art = "schlicht"
+zeichen = "•"
+farbe = "gruen"
+text = "*"
+wort = "live"
+beleg = "nachgelesen"
+
+[zustand_teil]
+art = "schlicht"
+zeichen = "…"
+farbe = "gelb"
+text = "..."
+wort = "Teilsumme"
+beleg = "nachgelesen"
+
+[zustand_bereit]
+wie = "zustand_ok"
+wort = "Bereit"
+
+[zustand_eingestellt]
+wie = "zustand_ok"
+wort = "Eingestellt"
+
+[zustand_unter_grenze]
+art = "schlicht"
+zeichen = "-"
+farbe = "rot"
+text = "-"
+wort = "Unter Preisgrenze"
+beleg = "nachgelesen"
+
+[zustand_reserviert]
+wie = "aktion_behalten"
+farbe = "blau"
+wort = "Reserviert"
+
+[zustand_variante]
+art = "schlicht"
+zeichen = "·"
+farbe = "leise"
+text = "."
+wort = "Variante"
+beleg = "nachgelesen"
+
+[zustand_haendler]
+wie = "aktion_haendler"
+farbe = "leise"
+wort = "Zum Händler"
+
+[taetigkeit_duebel]
+art = "spiel"
+pfad = "Interface\\Icons\\INV_Misc_Herb_10"
+datei = 134190
+rand = true
+wort = "Dübel"
+beleg = "gemessen"
+hinweis = "Dübel-Counter (S14) im Kopf der Übersicht: grünes Blatt (Kraut). Pfad und Nummer in den Spieldaten gefunden, Bild angesehen (03.12.2026)."
